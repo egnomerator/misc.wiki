@@ -10,3 +10,6 @@ I recommend using the BASH emulation installed with **[Git for Windows](https://
 ## Miscellaneous Git Commands
 
 [[Change Author Info of Past Commits]]
+
+[[Clear Commit History]]
+

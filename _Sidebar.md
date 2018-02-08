@@ -14,6 +14,7 @@
     * [[Learning Git]]
     * [[Miscellaneous Commands]]
       * [[Change Author Info of Past Commits]]
+      * [[Clear Commit History]]
     * [[Tools]]
   * [[Helpful Habits]]
     * [[Documentation Strategy]]
