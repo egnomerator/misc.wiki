@@ -136,46 +136,47 @@ Containers (high level based on Docker and OCI specs)
 
 ## WSC (Windows Server Containers - including Hyper-V containers)
 
+[WSC Requirements](https://docs.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/system-requirements)
+
+[Windows Image File Format (WIM)](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc749478(v=ws.10))
+
 [About Windows Containers](https://docs.microsoft.com/en-us/virtualization/windowscontainers/about/)
 > Running a container on Windows with or without Hyper-V Isolation is a runtime decision. You may elect to create the container with Hyper-V isolation initially and later at runtime choose to run it instead as a Windows Server container.
 
 WSC with Hyper-V Isolation
 - essentially, this is a stripped-down, highly optimized VM hosting a container
-- the level of isolation provided is greater than that of regular containers, because within a Hyper-V container host a container has its own Hyper-V kernel
+- the level of isolation provided is greater than that of regular containers, because within a Hyper-V container host a container has its own virtualized kernel
 - this isolation is designed to address the security concerns related to running containers in a hostile multitenant environment by providing the same level of isolation as VMs
 
-A WSC image can run as a normal container or with Hyper-V isolation interchangeably.
+### WSC Version Compatibility
 
-[WSC Requirements](https://docs.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/system-requirements)
+[reference - 01/13/2018](https://docs.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility)
 
-[Windows Image File Format (WIM)](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc749478(v=ws.10))
+**Bottom line:** the targeted OS version of a container image must be compatible with the container host's OS version
+Key takeaways:
+- Carefully review the version compatibility table and related explanations in the referenced article
+- Effort on container maintenance could potentially be reduced by utilizing Hyper-V isolation
 
-- The container image begins with the OS Image (or "Base OS")
-- Then layers are built upon the OS Image (e.g. IIS layer)
-
-**note on base OS:**
+note on base OS:
 - Windows containers require a base OS
 - Linux containers do not (although they normally do include a base OS)
-- see "from scratch" under Non-OS Images/Docker Images section below
-
-WSC versions | [reference - 01/13/2018](https://docs.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility)
-- older containers running on newer Windows Hosts must run in Hyper-V isolation
-- newer containers can only run on newer Windows Hosts
+    - see "from scratch" below
 
 ## LXC (Linux Containers)
 
 Various GNU/Linux distros
 
-## Non-OS Images
+"from scratch"
+- [example of linux container from scratch (07/01/2017)](https://ericchiang.github.io/post/containers-from-scratch/)
+- eric's [github](https://github.com/ericchiang) | [Linkedin](https://www.linkedin.com/in/eric-chiang-124815100) | Senior Engineer at CoreOS, and [speaker](https://resources.coreos.com/youtube-coreos-fest-2017/containers-from-scratch-eric-chiang-coreos) at [CoreOS Fest](https://coreos.com/fest/)
+- with WSC, there is no "from scratch" - a base OS image is required
+
+## Container Images Built with Container Tooling
 
 ### Docker Images
 
 These are images created via Docker tools resulting in a container image according to the Docker image spec
-- these can be built from WSC or LXC or even from ["scratch"](https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-simple-parent-image-using-scratch)
-    - "from scratch"
-        - [example of linux container from scratch (07/01/2017)](https://ericchiang.github.io/post/containers-from-scratch/)
-        - eric's [github](https://github.com/ericchiang) | [Linkedin](https://www.linkedin.com/in/eric-chiang-124815100) | Senior Engineer at CoreOS, and [speaker](https://resources.coreos.com/youtube-coreos-fest-2017/containers-from-scratch-eric-chiang-coreos) at [CoreOS Fest](https://coreos.com/fest/)
-        - with WSC, there is no "from scratch" - a base OS image is required
+- these can be built from WSC or LXC or even [from "scratch"](https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-simple-parent-image-using-scratch)
 - Docker runs these images with their implementation of the runc runtime spec
 
 ### CoreOS rkt Images
