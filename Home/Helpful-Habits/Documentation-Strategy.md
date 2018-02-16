@@ -2,35 +2,86 @@
 
 Below are some details of a documentation strategy that i've formed over the past couple months (and still working to improve):
 
-## Formatting
+## From "I Just Don't" to "I Just Do": Make it a Priority. Grunt through the pain.
 
-Use VS Code as a text editor to leverage its nice built in Markdown viewer
-- This allows me to spend almost no time on formatting while still actually having a nice readable format
-    - If I need to throw the information into a SharePoint wiki, I can copy the rendered formatting (from within the VS Code Markdown viewer) and paste it into SharePoint, and the formatting remains nearly completely intact
-    - If I want the information in my github wiki, I just push it to my wiki repo since github renders the markdown
+The first hurtle is getting past the feeling that documenting everything only serves to be a bottleneck to any progress. For a long time, this kept me from documenting hardly ever.
 
-## Organization
+The simple fact is that it IS a bottleneck. But only because I don't know how yet
+- after working on improving documentation skills, documentation eventually grows out of its bottleneck issues and becomes a valuable part of the whole process rather than a separate hinderance.
 
-- i've basically got a "wiki" folder that contains folders for any categories of research im working on to help myself stay organized
-- i've got git setup so that I can easily push docs to my github wiki 
-    - I don't work in the local git repo, I just put the files in my local repo when they're ready
-        - don't want to accidentally push a wiki page I didn't intend to
+## Process
+
+**Settling into a process has been the most helpful part of the documentation strategy.**
+
+While grunting through the pain, always consider your process. Always think of ways to remove potential causes of distraction, delay, multi-tasking confusion, etc.
+- on "multi-tasking confusion"
+    - this is just what I call it when I find myself researching, wanting to document something, shifting to documentation, and then finding myself pausing to consider "wait, do i document now or do i try to flesh out some more details in my research?"
+    - it's easy to get to this point and be indecisive, and realize I've taken a few minutes just thinking about when to do what
+    - **when i get here, I simply document what I know and then get back to research**
+        - this was not immediately beneficial in terms of efficiency, but over time, it became more natural to know when i reached a good point in my research to document my findings
+        - and then rather than thinking in terms of "do i document now **or** ... research," it has become "documenting **is** an integral part of research"
+
+Over time, by continuing to force myself to incorporate documentation in my processes, i've found many ways of tweaking my processes to my advantage such that documentation has become a interwoven process that fits more or less seamlessly into most of the tasks I perform.
+
+Ongoing Improvement
+- I've noticed a sort of phased improvement overtime - I'll make some changes that make a big difference, go for awhile with the adjusted process, and then reach a point where a few more changes come to mind, and then enter a new, further improved documentation process
+- I don't really see ever reaching a point that I think I'm done improving my process, but I do see reaching a point in the future where a current phase of a given quality in my process lasts a long time before I come up with more worth while improvements
 
 ## A - B - D. Always - Be - Cl- ... Documenting
 
+A point of View: everything is research (...huh?):
+- reading an interesting tech blog? research; catching up on yesterday's news? research; etc.
+- in school I hated research ... what I didn't realize is that I actually didn't mind research, I just hated documenting what I learned (and that's because it sucks to work hard at becoming good at something; but when you get there, it's worth it)
+    - disclaimer: i'm not "there" but I'm working on it, and the hard work is becoming less hard over time
+
+In practice:
+- Obviously we can't document literally everything, so we pick and choose, but I've been forcing myself to choose to document more and more research items
+    - initially that was a burden, but over time it has become less cumbersome
 - I basically try to note anything as I research that I catch myself having a "hmm this is confusing" or lightbulb moment or "ah this relates to that other topic" type moments
     - this has really helped me to eventually make sense of the more complex topics that require gathering information from many different sources and distilling the knowledge into something useful
 
-## Automation
+## Thoughts on "Less-is-More"
 
-- I wrote a python script to save me time by automatically creating a table of contents based on my wiki file structure (this tool is on my github)
-- There are some much more useful and powerful tools that would probably provide a better solution, but for now I'm trying to start with a home-grown approach so I can:
-    - learn a little about myself in terms of what habits benefit me most
-    - get an idea of what kinds of features I'd most desire when looking for a better over-all solution (such as blog tools, static site generation - e.g. Jekyll)
+This notion is common in the context of communication, and documentation is a form of communication - probably the most common form if I think about it: texts, emails, pic messages, IMs, Twitter, Facebook messages/posts, Instagrams, web pages, books, images, videos, etc.
+
+This motto - less is more:
+- it's not a means to save time or spend less effort on documentation
+    - commonly attempting to achieve this goal results in insufficient information
+- it describes a goal for communication
+    - the goal is that the message is as clear as possible with the receiver of the message reaching an understanding with as little effort as possible
+- and focusing on achieving this goal usually results in a lot of time and effort on the part of the message sender (that's me and i'm sending a message via my documentation)
+
+How do I get to "less is more"? ... Well. I start by not caring about achieving that
+
+1. I include AS MUCH related information as possible
+2. then work on organizing it
+3. then, with careful consideration, work on reducing the information to include what is necessary
+    - (long process if done right IMHO)
+4. then work on my wording/phrasing to achieve greater clarity and conciseness
+    - (long process if done right IMHO)
+
+When is all that work necessary? **not very often IMHO**
+- When it's not necessary
+    - when I'm documenting for my own purposes, or even for work, I typically stop after step 2 above
+    - if i'm communicating to someone else, I go a little further to reduce "clutter" in my message
+- When it is necessary
+    - I'm not writing school papers anymore, so I don't have to reach that level of refinement anymore
+    - If I'm working on some kind of official professional piece of documentation, I'll work toward that level of refinement, but this is rarely a situation I find myself in
+    - nothing else comes to mind (not that I've spent much time trying to come up with scenarios, I'm sure they exist)
+
+What work IS necessary?
+- IMHO, in most cases, step 1 and 2 from above gets the job done well
+    - for fairly complex documentation, careful reduction can be very helpful, but NEVER at the cost of losing important, pertinent information
+
+*Bottom line*: often, less is just less (unless you put forth a questionably-worth-while large amount of effort)
 
 ## Value
 
-The value in all this is that whenever i'm working on documentation, I spend any and all time and effort focusing **only** on the information and minimal to no time and effort on formatting and distribution. so this helps me
+**So the theme is ...** Very simply, I force myself to document as much as possible, and over time see improvement.
+
+The value I've gotten out of a process that works for me and some extra attention in some specific areas (listed below) is that whenever i'm working on documentation, I spend any and all time and effort focusing **only** on the information and minimal to no time and effort on formatting, distribution, etc. 
+
+So, I'm able to:
 
 - document more comprehensively
 - document more spontaneously whenever I discover something worth while
@@ -38,3 +89,35 @@ The value in all this is that whenever i'm working on documentation, I spend any
     - this is a big one; a common reason to NOT document is feeling like I'll lose my train of thought as I research
 - keep my documentation more organized
 - keep my documentation more logically interconnected where appropriate
+
+# Specific Helpful Areas
+
+## Formatting
+
+Formatting isn't worth the effort, but if I could snap my fingers and have good formatting, I'd take it, because it DOES help.
+
+Enter Markdown...
+
+I Use VS Code as a text editor to leverage its nice built in Markdown viewer
+- There is a very small learning curve for markdown and the payoff is huge
+    - the payoff is that I don't even have to snap my fingers for formatting - it's literally happening while I document!!!
+- This allows me to spend almost no time on formatting while still actually having a nice readable format
+    - If I need to throw the information into a SharePoint wiki, I can copy the rendered formatting (from within the VS Code Markdown viewer) and paste it into SharePoint, and the formatting remains nearly completely intact
+    - If I want the information in my github wiki, I just push it to my wiki repo since github renders the markdown
+- Extensions
+    - VS Code has some excellent extensions that I've found helpful to me in this area
+    - there are TONS of them though, so I am pretty picky
+
+## Organization
+
+- i've basically got a "wiki" folder that contains folders for any categories of research im working on to help myself stay organized
+- separately, i've got git setup so that I can easily push docs to my github wiki 
+    - I don't work in the local git repo, I just put the files in my local repo when they're ready
+        - this way, I avoid accidentally push a wiki page I didn't intend to
+
+## Automation
+
+- I wrote a python script to save me time by automatically creating a table of contents based on my wiki file structure (this tool is on my github)
+- There are some much more useful and powerful tools that would probably provide a better solution, but for now I'm trying to start with a home-grown approach so I can:
+    - learn a little about myself in terms of what habits benefit me most
+    - get an idea of what kinds of features I'd most desire when looking for a better over-all solution (such as blog tools, static site generation - e.g. Jekyll)
