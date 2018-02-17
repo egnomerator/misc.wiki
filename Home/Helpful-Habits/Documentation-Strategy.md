@@ -40,6 +40,30 @@ In practice:
 - I basically try to note anything as I research that I catch myself having a "hmm this is confusing" or lightbulb moment or "ah this relates to that other topic" type moments
     - this has really helped me to eventually make sense of the more complex topics that require gathering information from many different sources and distilling the knowledge into something useful
 
+## Look at the Pro's
+
+It really helps to spend a lot of time reading blogs/articles of people who do this for a living 
+- NOT professional journalists
+- professional tech people
+
+[Scott Hanselman](http://www.hanselman.com/) (my freakin hero basically, no big deal) is a shining example of awesome documenter. Reading his tech blog is just a pleasure and incredibly enlightening - always. The guy does a million things a day and produces blog articles on complex subject matter very frequently. And his articles include excellent sources as well as insightful pointers.
+- my goal is not to have a blog the world reads, I just want to learn from him and see if I can improve myself by trying to take a page from what I can observe of his work
+
+**related note: perfection can be a time-waster**
+- don't spend copious amounts of time on wording/phrasing; make it clear enough to understand if visited on a later date, and be satisfied with that
+    - this is a very tough one for me, I tend to spend too much time attempting to re-improve my wording (so a recent focus I've had is to force myself to stop that if possible)
+- reading pro tech bloggers (the good ones like Scott), I've noticed that the quality of their writing in terms of grammar, spelling, typos, etc. is not great
+    - it's not BAD at all, it completely readable and clear
+    - it's not riddled with errors, it's just not incredibly rare to see a typo
+    - **the point** here is the pro's know what to spend their time on, they are VERY busy, so
+        - they get the message across
+        - they make sure it's clear
+        - they spend a **reasonable** amount of time on the grammar/typo stuff
+    - nobody, and I mean nobody, reads Hanselman's blog and thinks "wow, I saw a typo there, he must not be very skilled or know what he's doing"
+    - to the contrary, thousands of readers read his articles and acclaim the value of the content he conveys
+
+Follow pro tech bloggers (find the good ones, there are sucky ones) and gather little nuggets like this one by observing how they document.
+
 ## Thoughts on "Less-is-More"
 
 This notion is common in the context of communication, and documentation is a form of communication - probably the most common form if I think about it: texts, emails, pic messages, IMs, Twitter, Facebook messages/posts, Instagrams, web pages, books, images, videos, etc.
@@ -77,7 +101,10 @@ What work IS necessary?
 
 ## Value
 
-**So the theme is ...** Very simply, I force myself to document as much as possible, and over time see improvement.
+**So the theme is ...**
+- Very simply, I force myself to document as much as possible
+- always scrutinize and attempt to improve my process
+- and over time see my refined process increasingly save me time and effort
 
 The value I've gotten out of a process that works for me and some extra attention in some specific areas (listed below) is that whenever i'm working on documentation, I spend any and all time and effort focusing **only** on the information and minimal to no time and effort on formatting, distribution, etc. 
 
