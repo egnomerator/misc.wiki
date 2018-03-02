@@ -28,19 +28,20 @@ This guide just covers an optional set of kick-starting steps and hardly scratch
         - This project is basically for packaging specifications and configurations
     - The stateless service project (MyStatelessService)
         - This is the project that will become the Web API service
-3. Set the `MyStatelessService` project to target .NET 4.5.2 if it doesn't already
+3. Set the `MyStatelessService` project to target .NET Framework v4.6.2 if it doesn't already
 4. In the `ServiceEventSource.cs` root class (in `MyStatelessService` project)
     - In the `EventSource` attribute `Name` value replace "MyCompany" with a company name if desired
-5. Add necessary Nuget Packages
-    - Microsoft.ServiceFabric.AspNetCore.WebListener v3.0.467
+5. Add necessary NuGet Packages
+    - Microsoft.ServiceFabric.AspNetCore.WebListener v3.0.467 (latest at time of writing this article)
         - has dependencies
-    - Microsoft.AspNetCore.Mvc v1.1.6 (latest version compatible with .NET 4.5)
+    - Note: the remaining NuGet packages' versions are chosen due to being the latest version compatible with .NET Framework
+    - Microsoft.AspNetCore.Mvc v1.1.6
         - has dependencies
-    - Microsoft.AspNetCore.Mvc.Formatters.Xml v1.0.0
-    - Microsoft.Extensions.Configuration.FileExtensions v1.0.0
-    - Microsoft.Extensions.Configuration.Json v1.0.0
-    - Microsoft.Extensions.Logging.Console v1.0.0
-    - Microsoft.Extensions.Logging.Debug v1.0.0
+    - Microsoft.AspNetCore.Mvc.Formatters.Xml v1.1.6
+    - Microsoft.Extensions.Configuration.FileExtensions v1.1.2
+    - Microsoft.Extensions.Configuration.Json v1.1.2
+    - Microsoft.Extensions.Logging.Console v1.1.2
+    - Microsoft.Extensions.Logging.Debug v1.1.2
 6. Add `Startup.cs` class file to `MyStatelessService` project root
     ```cs
     using Microsoft.AspNetCore.Builder;

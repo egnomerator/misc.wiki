@@ -2,4 +2,4 @@
 
 [[Service Fabric LDE]]
 
-[[Service Fabric WebAPI App KickStart]]
+[[Service Fabric Web API App KickStart]]
