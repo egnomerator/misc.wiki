@@ -1,5 +1,5 @@
 [[Learning Git]]
 
-[[Miscellaneous Commands]]
+[[Miscellaneous]]
 
 [[Tools]]
