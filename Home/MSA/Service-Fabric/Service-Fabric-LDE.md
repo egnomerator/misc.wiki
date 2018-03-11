@@ -9,7 +9,9 @@
         - `NonSecure/FiveNode` 
         - `NonSecure/OneNode` 
         - `Secure/FiveNode` 
-        - `Secure/OneNode` 
+        - `Secure/OneNode`
+
+**note: will probably need admin privileges to update**
 
 ### Preliminary Steps (if a cluster has already been setup)
 
