@@ -1,22 +1,20 @@
-# Service Fabric LDE
-
-## Configure Local Cluster Fileshare
+# Configure Local Cluster Fileshare
 
 source: [SO post](https://stackoverflow.com/a/46294380)
 
-### Preliminary Steps (if a cluster has already been setup)
+## Preliminary Steps (if a cluster has already been setup)
 
 - Stop the cluster
 - Remove the cluster
 - Delete `SfDevCluster` folder from `C:`
     - Assuming that `%systemdrive%` is the `C:` drive
 
-### Main Steps
+## Main Steps
 
 - Update the JSON manifest files (details below)
 - Reset the cluster (if applicable)
 
-### Updating the JSON manifest files
+## Updating the JSON manifest files
 
 Where
 - Navigate to `C:\Program Files\Microsoft SDKs\Service Fabric\ClusterSetup`
