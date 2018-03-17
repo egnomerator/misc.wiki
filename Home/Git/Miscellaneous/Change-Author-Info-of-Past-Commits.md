@@ -7,14 +7,6 @@
 
 ---
 
-### Why Change Author Information of Past Commits
-My personal use case for this action was the following:
-- I had been working on a personal project for awhile making commits under certain author information
-- I later decided to use a particular set of author information for all of my personal projects
-- I began using my chosen author information for new commits on that personal project
-- I realized I wanted to have my commit history show the same author information for all my commits
-  - Since I was the only committer on the project, I wanted all the author information to be consistent
-
 #### In case the link included above ever breaks, here is the pertinent information from the Stack Overflow post
 
 ##### Original poster's question:
@@ -32,3 +24,11 @@ export GIT_COMMITTER_EMAIL=commiterEmail@example.com;\
 fi;\
 git commit-tree "$@"'
 ```
+
+### TLDR Why Change Author Information of Past Commits
+My personal use case for this action was the following:
+- I had been working on a personal project for awhile making commits under certain author information
+- I later decided to use a particular set of author information for all of my personal projects
+- I began using my chosen author information for new commits on that personal project
+- I realized I wanted to have my commit history show the same author information for all my commits
+  - Since I was the only committer on the project, I wanted all the author information to be consistent
