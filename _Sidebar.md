@@ -16,6 +16,7 @@
       * [[Change Author Info of Past Commits]]
       * [[Clear Commit History]]
       * [[Manually Configure Remote Repo And Remote Branch Tracking]]
+      * [[Push With Force Flag]]
     * [[Tools]]
   * [[Helpful Habits]]
     * [[Documentation Strategy]]
