@@ -6,6 +6,9 @@ This link is to a Stack Overflow post asking
 
 [My chosen answer](https://stackoverflow.com/questions/1657017/how-to-squash-all-git-commits-into-one/24154149#24154149)
 
+[[Push with Force flag]]
+- If performing the below operation(s) results in re-writing public history, then pushing changes with require the force flag
+
 ---
 
 **note:** after performing this operation, to apply the changes to the remote branch, do a [force push](https://stackoverflow.com/questions/5509543/how-do-i-properly-force-a-git-push)
