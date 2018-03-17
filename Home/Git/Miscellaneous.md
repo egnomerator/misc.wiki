@@ -13,7 +13,7 @@ I recommend using the BASH emulation installed with **[Git for Windows](https://
 
 [[Clear Commit History]]
 
-[Push with Force flag](https://stackoverflow.com/questions/5509543/how-do-i-properly-force-a-git-push)
+[[Push with Force flag]]
 
 ## Miscellaneous Administrative Tasks
 
