@@ -1,8 +1,5 @@
 * [Home](Home)
   * [[About This Wiki]]
-  * [[C#]]
-    * [[A Little Iteration Experiment]]
-    * [[Setup Aspnet Web Api Owin Self Hosting]]
   * [[Containers]]
     * [[Containers Overview]]
     * [[Create Container Image Interactively]]
@@ -41,3 +38,8 @@
       * [[Service Fabric Web API App KickStart]]
   * [[Python]]
     * [[Deploy]]
+  * [[dotNet]]
+    * [[C#]]
+      * [[A Little Iteration Experiment]]
+      * [[Setup Aspnet Web Api Owin Self Hosting]]
+    * [[Solution And Project Renaming]]
