@@ -39,6 +39,8 @@
   * [[Python]]
     * [[Deploy]]
   * [[dotNet]]
+    * [[AspNetCore]]
+      * [[Self Hosting Options in AspNetCore]]
     * [[C#]]
       * [[A Little Iteration Experiment]]
       * [[Setup Aspnet Web Api Owin Self Hosting]]
