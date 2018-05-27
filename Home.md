@@ -8,6 +8,8 @@
 
 [[Cool Tech Stuff]]
 
+[[CLI]]
+
 [[dotNet]]
 
 [[Git]]
