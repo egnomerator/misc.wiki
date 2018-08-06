@@ -39,6 +39,12 @@ FileBot is an awesome automation tool that can be used to setup scheduled tasks 
 
 There are many settings for granular configuration, and it's basically just a script generator, so documentation can be found for writing the scripts instead of using the GUI for even more granular control.
 
+> **[FileBot Update - August 6, 2018]**
+> 
+> Just found out that this software requires a license as of version [4.8.2](https://www.filebot.net/forums/viewtopic.php?f=6&t=6006)
+> - **inexpensive** thankfully ($6 for a year or $54 life-time; either way the license is x-platform)
+> - purchase [here](https://www.filebot.net/purchase.html#spk)
+
 ## Plex
 
 #### Bottom Line: Bottom Line: Pretty much ready to go out-of-the-box (especially with FileBot handling file renaming automation)
