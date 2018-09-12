@@ -155,17 +155,3 @@ once the database schema is prepared move forward ...
 ### Implement Code
 
 add code to get data from database and use in code
-
-## Installed Version Recognition Issue
-
-![sqlserver-e-localdb-version-recognition-issue](Images/sqlserver-e-localdb-version-recognition-issue.png)
-
-The above screenshot shows what happened when I called the `sqllocaldb versions` command 3 times while working through a version recognition issue with SQL Server Express 2016 LocalDB.
-- After I first discovered the red underlined error, I uninstalled localdb 2016 to see if the error would occur still
-- the first call in the above screenshot is after uninstalling localdb 2016
-    - the the error did not occur after removing 2016
-- then I reinstalled version 2016 and called `versions` the second time, seeing the error come back
-    - this indicated that the 2016 version was an issue for some reason
-- then I looked up the error and discovered [this Registry fix](https://social.msdn.microsoft.com/Forums/sqlserver/en-US/1257bf26-6ab0-416d-bf26-34f128f42248/sql-2016-sp1-sqllocaldb-versions-errors-with-quotwindows-api-call-quotreggetvaluewquot?forum=sqlexpress)
-    - **based on this forum thread, it seems that the issue is related to recognizing the service pack version**
-- after implementing that fix, the third `versions` call shows that all versions are retrieved successfully

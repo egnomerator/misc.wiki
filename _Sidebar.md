@@ -17,6 +17,7 @@
       * [[Setup Aspnet Web Api Owin Self Hosting]]
     * [[LocalDB]]
       * [[Overview]]
+      * [[Version Recognition Issue]]
     * [[Solution And Project Renaming]]
   * [[Git]]
     * [[Learning Git]]
