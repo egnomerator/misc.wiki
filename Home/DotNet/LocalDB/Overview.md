@@ -120,38 +120,3 @@ So, to connect to a running instance, `MSSQLLocalDB` for example, via SSMS type 
 (localdb)\MSSQLLocalDB
 ```
 And use Windows Authentication
-
-### Creating a database
-
-Creating a database in a LocalDB instance via SSMS is simple
-- once connected to the LocalDB instance via SSMS, just use the SSMS GUI to create a database as always
-
-... add tables etc.
-
-once the database schema is prepared move forward ...
-
-## Utilizing LocalDB in Visual Studio 2015
-
-### Create a database project and Schema Compare (optional)
-
-(this is not what allows an app to connect to LocalDB, this step is for getting the schema into the solution files for version control)
-
-- Create a new SQL Server Database project
-- Perform the schema compare
-    - right-click on the database project
-    - select schema compare 
-    - **set source** as the recently created (localdb)\MSSQLLocalDB.MyNewDatabase database
-    - **set target** as the database project
-    - run the comparison, view the results verifying that the changes look correct (everything should be getting added since it's all new)
-    - accept the updates
-
-### Add connection info to app
-
-... idk ...
-- add `connectionStrings` element to the app.config file of the endpoint project?
-- add code to get that connection string ... think that i can borrow from BI Portal for this
-... idk ...
-
-### Implement Code
-
-add code to get data from database and use in code
