@@ -52,9 +52,10 @@ The JS Parts
 A Mix
 - Some parts of the page will be rendered in the Razor views server-side while also being rendered by React on the client
     - there are pros and cons to this "isomorphic"/"universal" rendering, and there are variations on how to do it
-        - note: the app linked to above does not implement "isomorphic"/"universal" rendering in the way the React team intended
-            - it simply renders the React component such that the exact same html is on the page and perhaps with some JS functionality
-            - this is a very simplistic approach and you would want to learn more about how React "hydrates" a existing component rendered server-side; i haven't tried to learn this yet--React uses a "ReactDOMServer" to render the component and then relies on that special initialization in the "hydrate" process; this is probably why ReactJS.NET's implementation of SSR is experimental
+        - note: the app linked to above does not implement "isomorphic"/"universal" rendering--I manually wrote the code in a Razor view causing it to be rendered on the server as any normal Razor view is
+            - this is a very simplistic (ahem bad?) approach used just for this demo app
+            - the ASP.NET Core library [JavaScriptServices](https://github.com/aspnet/JavaScriptServices) includes a [NodeServices package](https://github.com/aspnet/JavaScriptServices#adding-to-existing-applications) which provides a way to call Node from .NET--this would allow actual server-side rendering of the React component--but I haven't looked into this yet
+            - after rendering server-side, you're still not done--you would want to learn about how, on the client, React ["hydrates"](https://reactjs.org/docs/react-dom.html#hydrate) an existing component that was rendered server-side
     - there are some situations where this makes sense to do and some where it makes no sense to do--this documentation doesn't attempt to make those decisions, only to show an approach to doing it
 
 ## Setup
