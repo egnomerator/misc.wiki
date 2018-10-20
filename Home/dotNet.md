@@ -1,5 +1,7 @@
 [[AspNetCore]]
 
+[[AspNetMVC React Webpack]]
+
 [[C#]]
 
 [[LocalDB]]

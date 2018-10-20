@@ -12,6 +12,7 @@
   * [[DotNet]]
     * [[AspNetCore]]
       * [[Self Hosting Options in AspNetCore]]
+    * [[AspNetMVC React Webpack]]
     * [[C#]]
       * [[A Little Iteration Experiment]]
       * [[Setup Aspnet Web Api Owin Self Hosting]]
