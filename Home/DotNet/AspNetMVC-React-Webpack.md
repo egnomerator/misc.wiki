@@ -133,6 +133,7 @@ Edits to package.json
     - this disables automatic package updates just to avoid any version compatibility issues in the future
     - only need to do this if you didn't include the `--save-exact` flag with the above package install commands
 - additional script builds
+    - this determines how Webpack will build the JS bundle
     - add a "dev", "watch", and "build" property in the "scripts" object
         - "dev" will be for running webpack in development mode
         - "watch" will be for running webpack in development mode with the watch flag (auto-rebuild on watched file changes)
@@ -169,6 +170,14 @@ Edits to package.json
           }
         }
         ```
+
+When it comes time to use NPM to run Webpack to build the JS bundle, go to command prompt and type one of the following variations of the run command depending on how you want Webpack to behave:
+
+```
+npm run dev
+npm run watch
+npm run build
+```
 
 Create the webpack.config.js file
 - create a new JS file called "webpack.config.js" in the project root
@@ -225,12 +234,9 @@ Create the webpack.config.js file
 ### See the code [here](https://github.com/egnomerator/PracticalAspNetMVCReactWebpack).
 
 The above link is to the repository that has
-- a small example application with the above specifications
-- a simple index Razor view and shared _Layout Razor view
-- 3 React components
+- a small example application with
+    - the above specifications
+    - a simple index Razor view and shared _Layout Razor view
+    - 3 React components
 
-To benefit from this document and that referenced repository, I'm assuming a reader (my future self) has some experience/familiarity with React and Bootstrap and plenty experience with ASP.NET MVC
-- with that experience combined with
-- looking at the index and shared _Layout views and the React components
-- and the above details about NPM, the NPM packages, Webpack, and babel
-- and running the app to observe how it works, and reading the text explanations in the rendered index html page
+Now take a look at that app and see these tools and libraries in use. When running the app, it's helpful to observe how it loads and to read further explanations on the rendered index page.
