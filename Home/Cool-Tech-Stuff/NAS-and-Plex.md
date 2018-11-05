@@ -39,6 +39,15 @@ FileBot is an awesome automation tool that can be used to setup scheduled tasks 
 
 There are many settings for granular configuration, and it's basically just a script generator, so documentation can be found for writing the scripts instead of using the GUI for even more granular control.
 
+Using the GUI:
+- Within the Synology NAS web UI "desktop", there used to be a FileBot GUI "window" that would appear
+- Maybe this is still the case and it's version dependent, I don't know the dependencies, but I have to open a new tab and connect to the FileBot node server via this URL
+    ```
+    http://<Synology-NAS-IP>:5000/webman/3rdparty/filebot-node/index.html
+    ```
+- Connecting to that URL brings up the same GUI but as a full browser tab rather than as a "window" within the Synology NAS web UI "desktop"
+    - [FileBot Forum Source](https://www.filebot.net/forums/viewtopic.php?t=3368)
+
 > **[FileBot Update - August 6, 2018]**
 > 
 > Just found out that this software requires a license as of version [4.8.2](https://www.filebot.net/forums/viewtopic.php?f=6&t=6006)
