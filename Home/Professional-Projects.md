@@ -1,5 +1,7 @@
 # Summary of Projects From [[2014 to 2019]]
 
+click this link for details:  [[2014 to 2019]]
+
 ## Created a reporting system for internally hosted customer data
 
 - As a part of my employer's suite of services, we needed a way to report to and bill customers for their data we hosted internally
