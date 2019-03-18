@@ -50,6 +50,6 @@
       * [[Service Fabric LDE]]
       * [[Service Fabric Web API App KickStart]]
   * [[Professional Projects]]
-    * [[2014 2019]]
+    * [[2014 to 2019]]
   * [[Python]]
     * [[Deploy]]
