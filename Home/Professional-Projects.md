@@ -1,6 +1,4 @@
-# Professional Projects
-
-## Summary of Projects From 2014 - 2019
+# Summary of Projects From 2014 - 2019
 
 (For details click [[2014 - 2019]])
 
