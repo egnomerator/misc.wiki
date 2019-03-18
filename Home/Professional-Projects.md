@@ -1,6 +1,6 @@
 # Summary of Projects From [[2014 to 2019]]
 
-Created a reporting system for internally hosted customer data
+## Created a reporting system for internally hosted customer data
 
 - As a part of my employer's suite of services, we needed a way to report to and bill customers for their data we hosted internally
 - This new reporting system resulted in a new recurring revenue stream accounting for approximately 7% of my employer's annual revenue
@@ -10,7 +10,7 @@ Created a reporting system for internally hosted customer data
 - One SQL Server database serves as persistence for the web app
 - Multiple C# server-side processing console applications for file scanning, email notifications, and nightly data syncing
 
-Created a Web Service
+## Created a Web Service
 
 - Every month, employees had to manually enter the report data (from the above reporting system) in NetSuite for billing
 - Created a new internal web service enabling the users to send report data to NetSuite directly from the reporting system
@@ -20,11 +20,11 @@ Created a Web Service
 - Created an API client library for any application to reference that needed to submit HTTP requests to this web service
 - Created a large body of documentation including a product roadmap, NetSuite research, MSA and ASF research, an API contract
 
-Web API Collaboration
+## Web API Collaboration
 
 - Worked with the team’s architect on the design of a new fairly complex REST style web API over a server-side piece that was planned for serving various thin web UI clients
 
-Research of Modern Web UI Frameworks and Libraries
+## Research of Modern Web UI Frameworks and Libraries
 
 - Our team was considering integrating modern web UI technologies into our existing stack in a targeted, value-based fashion
 - We hoped to gain benefits such as rapid UI development, prototyping, clean code, improved code reuse, and a higher degree of interactivity in our application UIs where practical
