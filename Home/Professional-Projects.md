@@ -1,6 +1,4 @@
-# Summary of Projects From 2014 - 2019
-
-(For details click [[2014 - 2019]])
+# Summary of Projects From [[2014 to 2019]]
 
 Created a reporting system for internally hosted customer data
 
