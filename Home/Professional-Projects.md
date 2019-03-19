@@ -14,7 +14,7 @@ click this link for details:  [[2014 to 2019]]
 
 ## Created a Web Service
 
-- Every month, employees had to manually enter the report data (from the above reporting system) in NetSuite for billing
+- Every month, employees had to manually enter the report data (produced by the above reporting system) in NetSuite for billing
 - Created a new internal web service enabling the users to send report data to NetSuite directly from the reporting system
 - This web service is written in C#, runs as a self-hosted application on an on-premises Azure Service Fabric cluster and utilizes various SF libraries and ASP.NET Core libraries
 - This web service exposes a REST API to internal applications, validates the requests, and transforms them into web requests compliant with NetSuite's WSDL
