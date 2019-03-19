@@ -31,7 +31,7 @@ click this link for details:  [[2014 to 2019]]
 - Our team was considering integrating modern web UI technologies into our existing stack in a targeted, value-based fashion
 - We hoped to gain benefits such as rapid UI development, prototyping, clean code, improved code reuse, and a higher degree of interactivity in our application UIs where practical
 - Researched general design techniques and principles such as
-    - server-side vs client-side rendering, mobile first design, two-way vs one-way data binding, client-side routing, client-side state management, isomorphic rendering, transpilation, JavaScript Module systems such as CommonJs, AMD, and ES6 Modules
+    - server-side vs client-side rendering, mobile first design, two-way vs one-way data binding, client-side routing, client-side state management, isomorphic rendering, transpilation, JavaScript Module systems such as CommonJS, AMD, and ES6 Modules
 - Researched specific libraries and frameworks and development tools including Bootstrap, Node.js, React, Angular, NPM, Webpack, Babel
 - Prototyped an example web app with targeted integration of select web UI technologies
     - An ASP.NET MVC Web App targeting .NET Framework 4.7.2 with Razor views using the following technologies that were new for our team
