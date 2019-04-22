@@ -5,9 +5,9 @@ click this link for details:  [[2014 to 2019]]
 ## Created a reporting system for internally hosted customer data
 
 - As a part of my employer's suite of services, we needed a way to report to and bill customers for their data we hosted internally
-- This new reporting system resulted in a new recurring revenue stream accounting for approximately 7% of my employer's annual revenue
+- This new reporting system resulted in a new recurring annual revenue stream averaging two million dollars
 - ASP.NET MVC 4 Web App hosted on IIS, with Razor Views, written in C#, HTML, CSS, JS, and frequent use of Ajax
-- BLL: Written in C# in SOA style utilizing lightweight DTOs and complex C# objects as services to handle the complex business rules
+- BLL: Written in C#, this layer is keeping the logic that handles complex business rules separated from persistence and presentation layers
 - DAL: Written in C# using ADO.NET and utilizing the repository pattern to logically separate calls to various SQL Server instances and databases. Some of these DAL methods call to stored procedures, and some utilize inline T-SQL parameterized queries
 - One SQL Server database serves as persistence for the web app
 - Multiple C# server-side processing console applications for file scanning, email notifications, and nightly data syncing
