@@ -1,8 +1,16 @@
-# Summary of Projects From [[2014 to 2019]]
+# Summary of Professional Projects From [[2015 to 2018]]
 
-click this link for details:  [[2014 to 2019]]
+click this link for descriptions of greater detail:  [[2015 to 2018]]
 
-## Created a reporting system for internally hosted customer data
+## Created an internal data hosting management platform opening a new recurring annual revenue stream averaging two million dollars
+
+### Summary
+
+- Enabled internal employees to request, rapidly inspect, compare, and manage reports, as well as configure automated reporting via a Web UI; a later update that depended on a new web service (described below) enabled automated billing from this same Web UI
+- Queue-based complex processing enabled granular reporting of billable internally-hosted data on a per-customer basis
+- C#, .NET Framework, ASP.NET MVC, SQL Server, IIS, HTML, CSS, JavaScript, jQuery, Ajax
+
+### Details
 
 - As a part of my employer's suite of services, we needed a way to report to and bill customers for their data we hosted internally
 - This new reporting system resulted in a new recurring annual revenue stream averaging two million dollars
@@ -12,7 +20,15 @@ click this link for details:  [[2014 to 2019]]
 - One SQL Server database serves as persistence for the web app
 - Multiple C# server-side processing console applications for file scanning, email notifications, and nightly data syncing
 
-## Created a Web Service
+## Created a scalable on-premises web service that submits billing charges from internal applications to the company cloud-based ERP system
+
+### Summary
+
+- The service exposes a REST API; logs metadata for and transforms all requests; and submits charges by consuming the ERP’s API
+- Created an HTTP client library for client applications to reference and utilize when sending requests to the web service
+- C#, .NET Framework, ASP.NET MVC Core, web API supporting XML and JSON, Azure Service Fabric, NetSuite’s SuiteTalk WSDL
+
+### Details
 
 - Every month, employees had to manually enter the report data (produced by the above reporting system) in NetSuite for billing
 - Created a new internal web service enabling the users to send report data to NetSuite directly from the reporting system
@@ -22,7 +38,7 @@ click this link for details:  [[2014 to 2019]]
 - Created an API client library for any application to reference that needed to submit HTTP requests to this web service
 - Created a large body of documentation including a product roadmap, NetSuite research, MSA and ASF research, an API contract
 
-## Web API Collaboration
+## New Web API Collaboration
 
 - Worked with the team’s architect on the design of a new fairly complex REST style web API over a server-side piece that was planned for serving various thin web UI clients
 
