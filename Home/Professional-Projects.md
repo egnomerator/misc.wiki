@@ -6,7 +6,8 @@ click this link for descriptions of greater detail:  [[2015 to 2018]]
 
 ### Summary
 
-- Enabled internal employees to request, rapidly inspect, compare, and manage reports, as well as configure automated reporting via a Web UI; a later update that depended on a new web service (described below) enabled automated billing from this same Web UI
+- A web UI enables internal employees to request, rapidly inspect, compare, and manage reports, and configure automated reporting
+- A later update that depends on a new web service (described below) enables automated billing from this same Web UI
 - Queue-based complex processing enabled granular reporting of billable internally-hosted data on a per-customer basis
 - C#, .NET Framework, ASP.NET MVC, SQL Server, IIS, HTML, CSS, JavaScript, jQuery, Ajax
 
@@ -20,11 +21,11 @@ click this link for descriptions of greater detail:  [[2015 to 2018]]
 - One SQL Server database serves as persistence for the web app
 - Multiple C# server-side processing console applications for file scanning, email notifications, and nightly data syncing
 
-## Created a scalable on-premises web service that submits billing charges from internal applications to the company cloud-based ERP system
+## Created a scalable on-premises web service that submits billing charges from internal systems to the company cloud-based ERP system
 
 ### Summary
 
-- The service exposes a REST API; logs metadata for and transforms all requests; and submits charges by consuming the ERP’s API
+- The service exposes a REST API and logs, transforms, and submits automated billing charges by consuming the ERP’s SOAP API
 - Created an HTTP client library for client applications to reference and utilize when sending requests to the web service
 - C#, .NET Framework, ASP.NET MVC Core, web API supporting XML and JSON, Azure Service Fabric, NetSuite’s SuiteTalk WSDL
 
