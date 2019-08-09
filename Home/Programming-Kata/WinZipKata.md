@@ -87,5 +87,11 @@ This document is supplemental--it's purpose is to provide some explanation of th
     - this commit was about refactoring while maintaining my passing tests
     - the `Zipper` class was still static and i didn't want that
     - i updated the `Zipper` class to be instantiable and updated the test to instantiate it as SUT
-
-
+- [a481e1d](https://github.com/egnomerator/WinZipKata/commit/a481e1dd56846c3f0c0bcc9cbc2397cd1eaccd10) & [5f58787](https://github.com/egnomerator/WinZipKata/commit/5f58787f9295020b678859c9300036f6f9669a15) - created new ParentPath class and failing tests
+    - also updated a method name for clarity
+- [b049495](https://github.com/egnomerator/WinZipKata/commit/b049495b14128285da71eac0c7cff938d27e6b4e), [6dd9724](https://github.com/egnomerator/WinZipKata/commit/6dd97245e0d583b2cf89a15f71b1fc0f8833cd89), [2d28e98](https://github.com/egnomerator/WinZipKata/commit/2d28e9810f645afe6cc4c335ac4da2cba8a38019) - made ParentPath tests pass
+    - also added a UI update method, but this was prematurely written, and I remove it in later commit
+- [a7e916a](https://github.com/egnomerator/WinZipKata/commit/a7e916adac39404a2fa55cf0f9cec19751dd61a3) - **REFACTORING**
+    - moved tests to a new test class that was made specifically for testing the ParentPath class as SUT
+- [7846316](https://github.com/egnomerator/WinZipKata/commit/784631606e03c0a5479d8800496172c7bdbfcf17)
+    - removed unnecessary code including a method for updating the UI that was prematurely written
