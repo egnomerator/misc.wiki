@@ -4,6 +4,10 @@
 
 ---
 
+[[My Career Information]]
+
+---
+
 [[Containers]]
 
 [[Cool Tech Stuff]]
@@ -20,6 +24,6 @@
 
 [[MSA]]
 
-[[Professional Projects]]
+[[Programming Kata]]
 
 [[Python]]
