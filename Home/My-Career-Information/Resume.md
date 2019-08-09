@@ -1,7 +1,6 @@
 # Dan McKisic
 
-Nashville, TN | dmckisic@gmail.com | 615-208-2527 | https://www.egnomerator.dev | https://www.egnomerator.dev/Portfolio
-https://github.com/egnomerator/misc/wiki/Professional-Projects
+Nashville, TN | https://www.egnomerator.dev | https://github.com/egnomerator/misc/wiki/Portfolio
 
 **SOFTWARE ENGINEER – LEGILITY**, Nashville TN, September 2014 to Present
 
