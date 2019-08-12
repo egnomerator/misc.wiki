@@ -95,3 +95,46 @@ This document is supplemental--it's purpose is to provide some explanation of th
     - moved tests to a new test class that was made specifically for testing the ParentPath class as SUT
 - [7846316](https://github.com/egnomerator/WinZipKata/commit/784631606e03c0a5479d8800496172c7bdbfcf17)
     - removed unnecessary code including a method for updating the UI that was prematurely written
+
+
+### Additional notes for last commits - need to clean this up and associate with the specific commits
+
+- my `SubFolderTracker` class doesn't have a way to pass in SubFolders
+- i started writing a test like this
+```cs
+[Test]
+public void ShouldDetermineIsSubFolderProcessed()
+{
+    // setup
+    var parentPath = Support.Fixture.ParentPath;
+    var tracker = new SubFolderTracker();
+    tracker.FindSubFolders(parentPath);
+
+    // run
+    var SUT = tracker;
+    var isProcessed = SUT.IsSubFolderProcessed(1);
+
+    // assert
+    Assert.That(isProcessed, Is.True);
+}
+```
+- but this is bad because i'm calling an SUT method that's being tested in another test
+    - some future change to `FindSubFolders` could cause the method meant to test it to fail (good), but it could also cause this test to fail which we would never want since this test is meant to test `IsSubFolderProcessed`
+- in the end i decided that my `SubFolderTracker` class shouldn't be responsible for finding the sub folders in the first place, it should be given a list of sub folders to track
+    - this meant deleting the test for finding sub folders and updating the class
+
+
+- and then a few more things occurred to me
+    - i didn't want to pass in a list of `SubFolder` objects to the tracker, i'd rather pass in a list of `DirectoryInfo` objects or paths and have the tracker convert those internally to its list of `SubFolder` objects
+    - i couldn't setup a test for the `IsSubFolderProcessed` method, because i couldn't setup the class's internal data (`SubFolder` list)
+    - i just hadn't given sufficient thought to this class design yet, and probably was BDUF'ing (Big Design Up Front) trying to do to much designing ahead of time rather than starting with dirty code and then refactoring to something that more naturally made sense
+- so i removed the `SubFolderTracker` class and its test class altogether
+
+
+- a not on using new-is-glue for zip validator and zipper
+    - these are used only in one method in the presenter
+    - could still make sense to inject into Presenter
+        - could still make sense to create interface to inject into Presenter
+    - the parent path validator could have also just been new-is-glued bc it's used only in one place
+    - the used-only-in-one place argument isn't strong, i'd normally inject, and create an interface
+        - but this project is a side project and i just didn't take the additional steps
