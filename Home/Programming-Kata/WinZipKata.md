@@ -8,11 +8,17 @@ This document is supplemental--it's purpose is to provide some explanation of th
 
 - [2666a30](https://github.com/egnomerator/WinZipKata/commit/2666a30ace734bd9ea339fcfcf325e10b74703c6) - Initial setup
 - [0466930](https://github.com/egnomerator/WinZipKata/commit/04669304b1cb7ac35c5ce11cc98507e0bdb1e3d5) & [e401931](https://github.com/egnomerator/WinZipKata/commit/e401931357781318a6762538ba29cd0c156d4b61) - in both of these commits i'm experimenting with Project "Renaming"
-    - **[add notes on what i learned]**
+    - i initially created a "WinZipKata.Tests" project
+    - i wanted to rename it to "WinZipKata.UnitTests"
+    - solution: Removed existing project and added new project with the name i wanted
+        - i was concerned that i would miss some detail(s) that i should update to accomplish the rename correctly
+        - i didn't yet have anything in the existing project that i needed to preserve so i wasn't risking losing anything important by using the nuclear option
+    - Renaming a project can be a pain because of all the places that are affected, many of which require manual work to update
+        - this shows how complicated it can be: [[Solution And Project Renaming]]
 - [f5defb8](https://github.com/egnomerator/WinZipKata/commit/f5defb848eee32065f7f327f2e0054c1917aa9ed) - Added first failing test
     - here the test calls a method that doesn't even exist yet, `ValidateParentPath();`
     - (also in this commit i added a directory structure with test data in the test project)
-- [e41f080](https://github.com/egnomerator/WinZipKata/commit/e41f08008f6ebe06eba98db4e85220a963d7b6cf) - i created the method simply returning true
+- [e41f080](https://github.com/egnomerator/WinZipKata/commit/e41f08008f6ebe06eba98db4e85220a963d7b6cf) - i created the method simply returning true, just to make the test pass
 - [201a9a0](https://github.com/egnomerator/WinZipKata/commit/201a9a0aa3ac5309dc47eef0f33606cf6e5ad789) - i added the second failing test
     - this test expects false, since the path doesn't exist
 - [0bc6232](https://github.com/egnomerator/WinZipKata/commit/0bc62327b9fef1dc06006ddfb7c99c0eb036ae1c) - now all tests pass: i updated the method to actually return wether the directory exists
@@ -95,9 +101,75 @@ This document is supplemental--it's purpose is to provide some explanation of th
     - moved tests to a new test class that was made specifically for testing the ParentPath class as SUT
 - [7846316](https://github.com/egnomerator/WinZipKata/commit/784631606e03c0a5479d8800496172c7bdbfcf17)
     - removed unnecessary code including a method for updating the UI that was prematurely written
+- [41df884](https://github.com/egnomerator/WinZipKata/commit/41df8842c56aaef6b72f434ade2b6f1ee9afa3a8) - started settig up the GUI
+- [0f55c97](https://github.com/egnomerator/WinZipKata/commit/0f55c977262b257ada58d931d0e0d0d90c0c0233) - added 3 new tests planning the behavior i wanted for the new `SubFolderTracker` class
+    - 3 tests: 1. find sub folders, 2. determine is a sub folder is processed 3. get stats on processed sub folders
+    - also created 2 new classes as data structures, i intended for the tracker class to use
+    - this turned out to just be premature design that didn't pan out
+- [b157688](https://github.com/egnomerator/WinZipKata/commit/b1576889e30dc0607292f993814c8d1fdabe98a7) - wrote a failing test for the tracker to find sub folders
+    - added a new private `_subFolders` field and a public method to get the sub folders collection
+        - i could have just used a public getter/private setter--maybe this would have been better for readability
+    - added a custom comparer for NUnit to use for determining equality between 2 `List<SubFolder>`
+- [2fc0030](https://github.com/egnomerator/WinZipKata/commit/2fc003027b58162c345f0963108d3cf5413e7ec4) - implemented the `FindSubFolders` method to make the failing test pass
+    - also made a correction to the test--had setup expected result incorrectly
+    - also see the last section of notes in this wiki page for more details (these ending notes are just scratched-out, first-draft quality but could still give more insight into what i was thinking about)
+- [d56b6ee](https://github.com/egnomerator/WinZipKata/commit/d56b6eee73e6b328dded495d69f677b48b85e8c1) - deleted the method for finding sub folders and updated the tracker class to require these instead
+    - removed the test that covered this method, also removed the custom comparer which was no longer needed
+    - this class's purpose was to track progress of processing the sub folders--it didn't seem like this class should also be responsible for determine what the list of sub folders would be
+- [b76fccf](https://github.com/egnomerator/WinZipKata/commit/b76fccfef78fe17c85bfdf7dfdaf42c5be03eb5b) - removed the `SubFolderTracker` class and corresponding test class
+    - at this point i decided to abandon tracking the count or percentage of processed folders, at least for now (and by the end of this small project, i decided not to bother with this)
+- [02c5417](https://github.com/egnomerator/WinZipKata/commit/02c5417dd4e9e37f7d478ccab154e1705c668b67)
+    - removed private path field from the `ParentPathValidator` and the constructor requiring the path string--instead updated the validation method to require the path string
+        - this way, when a user needs to provide a different path, this class doesn't have to be created again--we just pass the path to the method
+    - also began implementing the app workflow
+    - note: whoops, i left a comment in this commit that i should have removed before committing--a todo comment that i no longer needed
+- [01df255](https://github.com/egnomerator/WinZipKata/commit/01df255dc64d878c7a94b060148c8306ce505e2a) - correction to "reset" behavior--when user clears the path field, the list of sub folders should clear
+- [1262409](https://github.com/egnomerator/WinZipKata/commit/1262409138edfcb996c277e32a4bfc32bad31aa1)
+    - moved const string "Output" variable in the `ParentPathValidator` class from within a method to be a class member
+    - added zipping button and functionality
+- [6e664a5](https://github.com/egnomerator/WinZipKata/commit/6e664a5e6026c77679a945d5a73ec02380ba771a) - added highlighting of folder names to indicate if they succeeded or failed
+- [6834ae9](https://github.com/egnomerator/WinZipKata/commit/6834ae9b26d643d90a44b6c7e8ce5986e3a872c0)
+    - not much here just added a quick check to prevent attempting to zip a folder that doesn't exist
+    - side projects are nice--don't need to think about exception handling if i don't feel like it
+- [a25d90d](https://github.com/egnomerator/WinZipKata/commit/a25d90d8e4b80d2b28171be5d586a06c3a7fdb56), [11a684e](https://github.com/egnomerator/WinZipKata/commit/11a684e7738905fa225c66dec5939ab3d25e1b15), and [c5ce0aa](https://github.com/egnomerator/WinZipKata/commit/c5ce0aa183025923fc23387d45806299673044e7) - refactoring to MVP
+    - pushed behavior code from the Form/View class to the new Presenter class and enabled the Presenter to tell the Form/View what to do via the new interface
+        - more specifically, i was going for the passive view approach
+    - a note on a couple points of further refactoring that could be done
+        - the `WinZipUI.DisplaySubFolderNames()` method first clears the items and then displays each item in the list argument
+            - it could be better to have separate `WinZipUI.Clear` and `WinZipUI.Display` methods and then have the presenter be responsible for calling clear and then display
+        - the `WinZipUI.IndicateSubFolderProcessed()` method decides a color based on the bool argument
+            - it could be better to have separate `WinZipUI.IndicateSubFolderSucceeded` and `WinZipUI.IndicateSubFolderFailed` methods and have the presenter call the appropriate method
+        - the `WinZipUI.DisplayMessage()` method applies a default `string.Empty` value if the provided caption argument is null
+            - it could be better to have `WinZipUI.DisplayMessage()` just use the value and have the presenter handle protecting against null values
+    - part of this refactoring was updating the `ParentPath` class to no longer have any reference to the Forms namespace
+- [70dba85](https://github.com/egnomerator/WinZipKata/commit/70dba859610238e4c1b7a102f3333cef8bf5904e) - some readability-focused refactoring
+- [a387e38](https://github.com/egnomerator/WinZipKata/commit/a387e381a3b0b75ee167bf8ee273f4bd7458e80a) - disabled editing a GUI field during processing; removed an unused class
+- [99a70f4](https://github.com/egnomerator/WinZipKata/commit/99a70f4b8c67ccbbb85c2f3bcd36d4b85bc2123f)
+    - the commit note says "... view async await" but should have read "... via async await"
+    - implemented async await to free the UI thread during zipping
+    - updated the method that applies highlighting to the zipped sub folder name to ensure that it executes on the UI thread
+- [8a5b12f](https://github.com/egnomerator/WinZipKata/commit/8a5b12ff2ecb45373d2fb2e57852b85365db1547) - processing was zipping each folder serially, updated this to zip them all in parallel
+- [f4a648a](https://github.com/egnomerator/WinZipKata/commit/f4a648a68fa51d7e6ff6d7137abba04ee4348059) - implemented support for cooperative cancellation of the parallel zipping process
+- [57b1e1d](https://github.com/egnomerator/WinZipKata/commit/57b1e1d90575b2a582668d9be2a17815073e6e0c) - implemented abort feature to signal a request for cooperative cancellation of zipping process
+    - a note on updating the signature of the presenter's `ZipEachSubFolder` method to return a bool
+        - in the method, i am catching the specific `OperationCanceledException` and returning `true` to indicate that processing was canceled
+            - this is a pretty ugly way to let the method caller know if cancellation occurred
+            - someone trying to learn the purpose of `ZipEachSubFolder` by its signature would have no idea what the return bool was for and would not only have to read through the method to find any return statements, they'd have to understand most of the method in order to have a context to figure out what the return value was supposed to indicate
+        - by the time i got to this point reviewing my own code, i had decided that i was done with the coding phase of this side project and i'd just comment on things that could be improved; but i had to go back and do something about this, so my [last commit](https://github.com/egnomerator/WinZipKata/commit/77c24cf348484418c203557596c22bc88eafb153) shows what i did to address this issue
+    - in addition to adding the abort feature, i rearranged some of the methods in the `WinZipUI` class for hopefully improved readability
+- [be899f7](https://github.com/egnomerator/WinZipKata/commit/be899f79b239211dac44ac91047e7568bf03f712)
+    - after implementing the abort feature and running the app, i noticed that abort was responsive, but highlight ignored a cancellation request
+    - i added a pre-condition to prevent highlighting if cancellation was requested
+- [c670d5d](https://github.com/egnomerator/WinZipKata/commit/c670d5dc5191a5e6bce2600fc879a5be08bbe7c8) - just moved a class to another project
+- [77c24cf](https://github.com/egnomerator/WinZipKata/commit/77c24cf348484418c203557596c22bc88eafb153)
+    - my notes from 3 commits ago complained about my choice to return a bool to indicate cancellation of parallel processing
+    - this commit is how i addressed the issue
+    - i created a new enum to indicate if cancellation had been not requested, not honored, or honored
+    - and i return this new enum instead of the bool
+    - by doing this, i enable a reader of this method's signature to immediately know there's something special about the return value and also to more easily understand what the return value is meant to indicate
+    - also, at the call site of this method, it's more clear--since before, the only hint was the variable name
 
-
-### Additional notes for last commits - need to clean this up and associate with the specific commits
+### Additional notes - fair warning, i left these in 1st-draft quality
 
 - my `SubFolderTracker` class doesn't have a way to pass in SubFolders
 - i started writing a test like this
