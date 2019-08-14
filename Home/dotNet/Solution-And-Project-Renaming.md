@@ -17,7 +17,7 @@
 
 ## Renaming Projects in a Solution
 
-Renaming solution a project is a much more complicated process than renaming a solution. 
+Renaming a solution project is a much more complicated process than renaming a solution. 
 
 If a solution has many projects, the below steps will need to be repeated for each project that needs its name updated.
 
