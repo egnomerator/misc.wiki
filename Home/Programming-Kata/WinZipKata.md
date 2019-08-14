@@ -1,8 +1,32 @@
 # WinZipKata - An Exercise in Clean Code
 
-Project: https://github.com/egnomerator/WinZipKata
+The Project: https://github.com/egnomerator/WinZipKata
 
-This document is supplemental--it's purpose is to provide some explanation of the work throughout this project.
+This documentation is supplemental--it's purpose is to provide some explanation of the work throughout the project.
+
+### What's the point
+
+- the purpose of this project was to practice writing clean code (keeping in mind Uncle Bob's Clean Code book guiding principles)
+    - in spite of this purpose, there's still plenty further refactoring and improvements that could be made, but i had to stop somewhere
+- one thing i noticed when reading though the book was the inconvenience of following the cross-references between refactoring notes and code exhibits
+    - i thought how nice it would be if there were a GitHub-i-fied version of the clean code book where i could look at the code with convenient links to commits
+    - this is NOT GitHub-i-fied version lol, but it's my own tiny version inspired by the book, not only to practice, but also to have something that might be worth coming back to later
+- something interesting and cool i noticed by the end of this project
+    - i noticed that due to attempting to be maintain fairly clean code, i noticed that the later commits were easier and quicker than the earlier commits even though the later commits were arguably introducing the most complexity
+    - it felt like maintaining the basics paid off when it was time to do the complicated work
+
+### What's the project
+
+- A simple Windows Forms app that
+    - let's a user provide a path, which is expected to contain sub-folders
+    - the app displays the sub-folders in a list
+    - the user can then click a button to have each sub-folder zipped into a new output folder
+    - the output folder will contain a zip file for each sub-folder displayed in the app
+    - the user has the ability to abort this in case the data being zipped is so large that they decide not to let it to finish
+- My goals during writing this app
+    - practice TDD, refactoring, other general clean-code practices like quality naming, OOP, SOLID, DRY, YAGNI
+    - touch on (emphasis on "touch") a few areas of programming disciplines
+        - e.g. file I/O, async await, parallelism, refactoring to patterns, integrating 3rd party libraries
 
 ## Commit history
 
