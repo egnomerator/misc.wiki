@@ -6,7 +6,7 @@ This documentation is supplemental--its purpose is to provide some explanation o
 
 ### What's the point
 
-- the purpose of this project was to practice writing clean code (keeping in mind Uncle Bob's Clean Code book guiding principles)
+- the purpose of this project was to practice writing clean code (keeping in mind the guiding principles in Uncle Bob's book [Clean Code](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship-ebook/dp/B001GSTOAM/ref=sr_1_1?keywords=clean+code&qid=1565811375&s=digital-text&sr=1-1))
     - in spite of this purpose, there's still plenty further refactoring and improvements that could be made, but i had to stop somewhere
 - one thing i noticed when reading through the book was the inconvenience of following the cross-references between refactoring notes and code exhibits
     - i thought how nice it would be if there were a GitHub-i-fied version of the clean code book where i could look at the code with convenient links to commits
