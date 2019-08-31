@@ -54,6 +54,7 @@
     * [[Portfolio]]
     * [[Resume]]
   * [[Programming Kata]]
+    * [[Design Patterns]]
     * [[WinZipKata]]
   * [[Python]]
     * [[Deploy]]

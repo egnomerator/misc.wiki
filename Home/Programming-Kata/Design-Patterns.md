@@ -1,0 +1,310 @@
+Pluralsight Course TOC: https://app.pluralsight.com/library/courses/patterns-library/table-of-contents
+
+# Intro
+
+## Design patterns are
+
+- General and reusable solutions to common problems in software design
+- A template or recipe for solving certain problems
+- named solutions (each design pattern has a name)
+- About application and system design (both high level and low level)
+- Abstractions over code
+- Deal with relationships between classes or "collaborators"
+- Deal with problems that have already been solved
+- **Not** concerned with specific implementations
+- **Not** a finished solution
+- **Not** an algorithm
+
+## History
+
+Design patterns in programming were originally inspired by a building architect
+
+- Christopher Alexander
+- his book A Pattern Language: Towns, Buildings, Construction 1977
+
+Kent Beck and Ward Cunningham presented patterns at OOPSLA in 1987
+
+*Design Patterns: Elements of Reusable Object-Oriented Software*, 1994
+
+- by the Gang of 4: Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides
+
+## Pattern Language
+
+Categories or Classifications of Named Design Patterns
+
+- Creational
+- Structural
+- Behavioral
+- Security
+- Concurrency
+- Sql
+- User Interface
+- Relational
+- Social
+- Distributed
+
+Software engineering professional shared language
+
+- helps avoid re-inventing constantly
+- provide a starting-point for a solution
+- increase production speed of a team
+- generally improve system and application design
+
+## Criticisms of Design Patterns
+
+- unnecessary duplication
+- weak points in languages
+- same as other abstractions
+
+# Adapter Pattern
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Adapter
+- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/AdapterDemo.cs
+
+## About
+
+Category: Structural
+
+note: there is an Object Adapter and a Class Adapter pattern
+
+- object adapter is the composition version
+- class adapter is the inheritance version
+- more details are in the geeksforgeeks source below
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Adapter_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/adapter)
+- [geeksforgeeks](https://www.geeksforgeeks.org/adapter-pattern/)
+
+## Pluralsight notes
+
+Motivating Examples
+
+- a class that would be useful to your application does not implement the interface you require
+    - so you need an adaptor to sit between the class you need and the interface you require
+- you are designing a class or framework and you want to ensure it is usable by a wide variety of as-yet-unwritten classes and applications
+    - so you could support an adaptor that can make it easier for future clients to use your code
+
+Adapters are also commonly known as Wrappers.
+
+This module discusses only **object adapters** which do not require multiple inheritance (as class adapters do).
+
+## Intent
+
+- convert the interface of one class into another interface that the client expects
+- allow classes to work together that otherwise couldn't due to incompatible interfaces
+- future-proof client implementations by having them depend on adapter interfaces rather than concrete classes directly
+
+## Applicability
+
+Use the adapter pattern when
+
+- you want to use an existing class with an interface that doesn't match what you require
+- you want to create a reusable class that cooperates with unrelated or unforeseen classes
+    - (classes that won't necessarily share the same interface)
+
+## How it gets used
+
+- clients depend on the adapter interface, rather than a particular implementation
+- at least one concrete adapter class is created to allow the client to work with a particular class that it requires
+- future client needs for alternate implementations can be satisfied through the creation of additional concrete adapter classes
+- effective way to achieve OCP
+
+Collaboration
+
+- clients call operations on an adapter instance
+- adapter instance calls adaptee operations that carry out the request
+
+Consequences
+
+- a single adapter interface may work with many adaptees
+    - e.g. one adaptee and all of its subclasses, or
+    - e.g. separate adaptees via separate concrete adapter implementations
+- can be difficult to override adaptee behavior (with object adapter)
+    - must subclass adaptee and add overridden behavior
+    - then change conrete adapter implementation to refer to adaptee subclass
+
+demo ...
+
+## Related patterns
+
+- Repository
+    - a very common use of the Adapter pattern
+- Strategy
+    - adapter is often passed into a class that depends on it, thus implementing the strategy pattern
+- Facade
+    - also a wrapper (like the adapter is); Facade often wraps many classes
+    - Facade attempts to simplify the wrapped interface (or API)
+
+# Bridge Pattern
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Bridge
+- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/BridgeDemo.cs
+
+## About
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Bridge_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/bridge)
+- [geeksforgeeks](https://www.geeksforgeeks.org/bridge-design-pattern/)
+
+## Pluralsight notes
+
+What is it
+
+- it "decouples an abstraction from its implementation so the two can vary independently" - GOF
+
+... demo
+
+What we built
+
+- Abstraction (Manuscript)
+    - abstraction over the main concept (something we want to read/print)
+    - uses an Implementor
+- Refined Abstractions (FAQ, Book, etc.)
+    - implement Abstraction interface
+- Implementor (IFormatter)
+    - in order to read/print a reading Manuscript, we need some kind of formatting
+- Concrete Implementor (e.g. StandardFormatter, BackwardsFormatter, FancyFormatter)
+
+Pattern enabled us to
+
+- **use combinations** of Refined Abstractions and Concrete Implementers
+- reduce class hierarchies
+
+When to use
+
+- Basically any time you need to create a large class hierarchy (doesn't necessarily have to be "large"), and have to split classes based on abstractions and implementations
+- examples
+    - support multiple UI functionality based on operating system
+    - multiple persistence implementations
+    - .NET Provider Model
+
+# Builder Pattern
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Builder
+- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/BuilderDemo.cs
+
+## About
+
+Category: Creational
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Builder_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/builder)
+- [geeksforgeeks](https://www.geeksforgeeks.org/builder-design-pattern/)
+
+## Pluralsight notes
+
+Overview
+
+> Separates the construction of a complex object from its representation so that the same construction process can create different representations - GOF
+- i.e. separate data from logic, reuse the logic
+- an analogy - getting a sandwich from subway
+    - a series of questions and answers as they build the sandwich with the ingredients per question
+    - **enter builder pattern**: i just enter the store with a list of ingredients for them, they just follow their steps using the given ingredients
+
+Refactoring to the Builder pattern
+
+- Problem 1: too many parameters
+    - had a constructor with a long list of parameters
+    - improved readability by
+        - converting private props to public auto props
+        - newing up object and setting props rather than passing long list of ctor params
+    - **this improvement introduced problems**
+        - with this approach we might fail to set some values that we need to set
+        - no way to control the order of the creation of the sandwich
+    - so we might actually be worse off now in spite of improving readability
+- Problem 2: order dependent
+    - now our problem is that our sandwich creation depends on
+        - manually ensuring that we set all these properties
+        - what order we do things while creating the sandwich
+            - we can set different parts of the sandwich at any time
+    - create a `MySandwichBuilder` class to encapsulate creation of sandwich and setting of properties
+        - added some methods for "build" steps so we see some logical list of steps rather than just a bunch of property assignments
+    - improved by
+        - encapsulating build logic into separate class for reusability, consistency
+        - ensuring sandwich is always built property
+        - cleaning up client code so that building a sandwich is just a couple readable lines
+    - problems
+        - no standard definition of how to create a sandwich
+        - still no way to create different sandwiches
+            - we don't want to copy/paste code to a new sandwich type
+- Problem 3: different constructions
+    - right now we can't support safely creating multiple types of sandwich
+    - create a `SandwichBuilder` class
+        - this class will provide a common interface to force sub classes
+            - to have all required info for each step (ingredients)
+    - create a `SandwichMaker` class
+        - this class will provide a common interface to force sub classes
+            - to follow same steps
+            - to use a `SandwichBuilder` for the ingredients
+
+What we built
+
+- a Director (sandwich maker class)
+    - which contains logic (order of sandwich creation steps)
+    - and which uses a builder interface
+    - and which is used by client code directly
+- a Builder (base sandwich Builder class)
+    - which ensures all builder implementations follow a common interface
+    - and which holds the instance of the products (sandwich)
+- Concrete Builders (Builder implementations - types of sandwich builders)
+    - which provide the data (ingredients) used by the Director logic
+    - should have more than one of these
+        - purpose of this pattern is to enable the consistent use of different kinds of these
+- Product
+    - what we are building
+    - it's **one type**--a point of the builder pattern is to provide different ways to build one type
+        - **one type; different data results**
+        - rather than a hierarchy of product types--this is not the purpose of the builder pattern
+    - this should be a fairly complex object
+        - a point of the Builder pattern is to bring stability and safe versatility to how we create a complex object
+        - if we are trying to create a simple object, the builder pattern probably introduces more complexity than its worth
+
+Variations (not the builder pattern)
+
+- StringBuilder
+    - this is technically not the builder pattern
+    - it doesn't work with all the elements of the builder pattern
+    - it doesn't enforce a process for how the string is built
+- Fluent API
+    - `var thing = new Thing().WithThis().WithThat().Create();`
+    - it doesn't work with all the elements of the builder pattern
+    - it doesn't enforce a process for how the `Thing` is built
+
+# Chain of Responsibility Pattern
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: [TBD]
+- demo of example: [TBD]
+
+## About
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia - LINK TBD]
+- [refactoring.guru - LINK TBD]
+- [geeksforgeeks - LINK TBD]
+
+## Pluralsight notes
+
+
