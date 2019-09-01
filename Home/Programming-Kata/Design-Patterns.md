@@ -62,8 +62,8 @@ Software engineering professional shared language
 
 Github
 
-- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Adapter
-- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/AdapterDemo.cs
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Adapter
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Adapter.cs
 
 ## About
 
@@ -146,8 +146,8 @@ demo ...
 
 Github
 
-- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Bridge
-- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/BridgeDemo.cs
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Bridge
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Bridge.cs
 
 ## About
 
@@ -196,8 +196,8 @@ When to use
 
 Github
 
-- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Builder
-- demo of example: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/PatternDemos/BuilderDemo.cs
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Builder
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Builder.cs
 
 ## About
 
@@ -294,17 +294,79 @@ Variations (not the builder pattern)
 Github
 
 - example implementation: [TBD]
-- demo of example: [TBD]
+- demo of example implementation: [TBD]
 
 ## About
 
 Category: Structural
 
 Non-Pluralsight sources:
-- [wikipedia - LINK TBD]
-- [refactoring.guru - LINK TBD]
-- [geeksforgeeks - LINK TBD]
+- [wikipedia](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/chain-of-responsibility)
+- [geeksforgeeks](https://www.geeksforgeeks.org/chain-responsibility-design-pattern/)
 
 ## Pluralsight notes
 
+Purpose
 
+- Provides a simple mechanism to decouple the sender of a message from the receiver
+
+What is it
+
+- An ordered list of message handlers that know how to do 2 things:
+    1. Process a specific type of message
+    2. pass the message to the next handler in the chain
+
+Traits
+
+- the sender is only aware of the first receiver in the chain of receivers
+- each receiver is only aware of the next receiver
+- receivers process the message or send it down the chain
+- the sender does not know who received the message
+- the first receiver to handle the message terminates the chain
+- the order of the receiver list matters
+    - if the first and second receiver both know how to handle a certain type of message, some type of priority would have to be built into the list
+
+Roles
+
+- the client
+- message handler interface
+- a series of concrete implementations of the interface
+
+The client and handlers link together to form the chain of responsibility
+
+Motivating example - Expense report approval
+
+- employee needs expense report approved
+- employee sends expense report to manager
+    - expense is too high for manager approval
+- manager sends expense report to vice president
+    - expense is too high for vice president approval
+- vice president sends expense report to president
+- president sends response
+
+Demo of non-COR approach
+
+- iterate a list of employees with approval limits until we reach one who can approve
+- problem: even though this works, we are capturing the logic at the wrong level
+    - if a manager can't approve, they don't have the employee go to the next higher manager, the manager does this on behalf of the employee
+
+When to use
+
+- when you have more than one message handler for a message
+- when the appropriate handler is not explicitly known by the sender
+- when the set of handlers can be dynamically defined (this aspect may or may not be present)
+
+Benefits
+
+- reduced coupling between sender and receiver
+- dynamic management of message handlers
+- end-of-chain behavior can be defined appropriately
+
+Related patterns
+
+- Composite
+    - where the Parent object could be used as next successor in the chain
+- Tree of Responsibility
+    - like COR, but where each node could have multiple successors
+        - could use multiple successors asynchronously or synchronously
