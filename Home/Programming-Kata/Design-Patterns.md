@@ -293,8 +293,8 @@ Variations (not the builder pattern)
 
 Github
 
-- example implementation: [TBD]
-- demo of example implementation: [TBD]
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/ChainOfResponsibility
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/ChainOfResponsibility.cs
 
 ## About
 
