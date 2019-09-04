@@ -60,6 +60,8 @@ Software engineering professional shared language
 
 ## Non-Pluralsight notes
 
+Other common names for this Pattern: "Wrapper" and "Translator"
+
 Github
 
 - example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Adapter
@@ -298,7 +300,7 @@ Github
 
 ## About
 
-Category: Structural
+Category: Behavioral
 
 Non-Pluralsight sources:
 - [wikipedia](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
@@ -370,3 +372,136 @@ Related patterns
 - Tree of Responsibility
     - like COR, but where each node could have multiple successors
         - could use multiple successors asynchronously or synchronously
+
+# Command
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: [TBD]
+- demo of example implementation: [TBD]
+
+## About
+
+Category: Behavioral
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Command_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/command)
+- [geeksforgeeks](https://www.geeksforgeeks.org/command-pattern/)
+
+## Pluralsight notes
+
+Other common names for this Pattern: "Action" and "Transaction"
+
+Motivating Example
+
+- a command-line order management system
+- existing orders may be edited, and a log of all changes must be kept
+
+Intent
+
+- represent an action as an object
+- decouple clients that execute the command from the details and dependencies of the command logic
+- enables delayed execution
+    - can queue commands for later execution
+    - if command objects are also persistent, can delay across process restarts
+
+Applicability
+
+- logging
+- validation
+- undo
+
+Roles
+
+- client
+    - just calls the command--not responsible for passing in arguments
+- command
+    - might have references to dependencies
+    - might have validation functionality
+    - might have logging functionality
+    - might have undo functionality
+
+Consequences
+
+- commands must be completely self contained
+    - the client doesn't pass in any arguments
+    - command must have everything it needs to get its job done
+    - it's not uncommon to implement factories to build the commands
+- easy to add new commands
+    - just add a new class (OCP)
+
+Related patterns
+
+- factory pattern
+    - factories are often used to construct command objects
+- null object (a "mini" pattern)
+    - useful to return a "null command" that implements the interface rather than returning null
+- composite
+    - a **composite command** could be useful
+    - construct it with several "child" commands
+    - `Execute()` on the composite command will call `Execute()` on the child commands
+
+When to consider the command pattern
+
+- when you want to decouple the client that executes the command from the command logic and its dependencies
+- when you're building a command-line application
+- when you're implementing validation
+- when you're implementing undo
+
+# Composite
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: [TBD]
+- demo of example implementation: [TBD]
+
+## About
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Composite_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/composite)
+- [geeksforgeeks](https://www.geeksforgeeks.org/composite-design-pattern/)
+
+## Pluralsight notes
+
+> Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly - GOF
+
+Example: email groups
+- we treat an individual email address the same as we treat an email group
+- we could list each individual email address or we could just type the group 
+    - either way, the email gets to everyone
+- the group is a composite of individual emails but it's treated as one recipient when we list it in the To: field
+
+... demo (splitting gold among party members as reward for killing monster)
+
+Roles
+
+- component
+    - the interface that both leaf and composite will implement
+- leaf
+    - does whatever actions are defined on the interface
+- composite
+    - must have a mechanism for managing its children
+        - children can be of type leaf or of type composite
+        - if leaf, see bullet under leaf role
+        - if composite, see bullets under composite role
+
+With these roles we can create a tree structure.
+
+When to use
+
+- Groups or collections
+    - this is a big indicator that you might be able to use composite pattern
+    - can you add an interface for both the groups/collections to implement as well as the individuals in the groups/collections?
+- trees
+    - any time you work with a tree, at least consider whether the composite pattern is appropriate
+- distribution
+    - any time you need to distribute things among other things, the composite pattern might be appropriate
+    - like in the demo for distributing gold
