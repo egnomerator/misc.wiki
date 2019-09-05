@@ -56,7 +56,7 @@ Software engineering professional shared language
 - weak points in languages
 - same as other abstractions
 
-# Adapter Pattern
+# Adapter
 
 ## Non-Pluralsight notes
 
@@ -66,8 +66,6 @@ Github
 
 - example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Adapter
 - demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Adapter.cs
-
-## About
 
 Category: Structural
 
@@ -118,21 +116,20 @@ Adapters are also commonly known as Wrappers.
 
 This module discusses only **object adapters** which do not require multiple inheritance (as class adapters do).
 
-## Intent
+Intent
 
 - convert the interface of one class into another interface that the client expects
 - allow classes to work together that otherwise couldn't due to incompatible interfaces
 - future-proof client implementations by having them depend on adapter interfaces rather than concrete classes directly
 
-## Applicability
+Applicability
 
-Use the adapter pattern when
-
+- Use the adapter pattern when ...
 - you want to use an existing class with an interface that doesn't match what you require
 - you want to create a reusable class that cooperates with unrelated or unforeseen classes
     - (classes that won't necessarily share the same interface)
 
-## How it gets used
+How it gets used
 
 - clients depend on the adapter interface, rather than a particular implementation
 - at least one concrete adapter class is created to allow the client to work with a particular class that it requires
@@ -153,9 +150,7 @@ Consequences
     - must subclass adaptee and add overridden behavior
     - then change concrete adapter implementation to refer to adaptee subclass
 
-demo ...
-
-## Related patterns
+Related patterns
 
 - Repository
     - a very common use of the Adapter pattern
@@ -165,7 +160,7 @@ demo ...
     - also a wrapper (like the adapter is); Facade often wraps many classes
     - Facade attempts to simplify the wrapped interface (or API)
 
-# Bridge Pattern
+# Bridge
 
 ## Non-Pluralsight notes
 
@@ -173,8 +168,6 @@ Github
 
 - example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Bridge
 - demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Bridge.cs
-
-## About
 
 Category: Structural
 
@@ -192,8 +185,6 @@ UML
 What is it
 
 - it "decouples an abstraction from its implementation so the two can vary independently" - GOF
-
-... demo
 
 Roles
 
@@ -219,7 +210,7 @@ When to use
     - multiple persistence implementations
     - .NET Provider Model
 
-# Builder Pattern
+# Builder
 
 ## Non-Pluralsight notes
 
@@ -227,8 +218,6 @@ Github
 
 - example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Builder
 - demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Builder.cs
-
-## About
 
 Category: Creational
 
@@ -320,7 +309,7 @@ Variations (not the builder pattern)
     - it doesn't work with all the elements of the builder pattern
     - it doesn't enforce a process for how the `Thing` is built
 
-# Chain of Responsibility Pattern
+# Chain of Responsibility
 
 ## Non-Pluralsight notes
 
@@ -328,8 +317,6 @@ Github
 
 - example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/ChainOfResponsibility
 - demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/ChainOfResponsibility.cs
-
-## About
 
 Category: Behavioral
 
@@ -416,8 +403,6 @@ Github
 
 - example implementation: [TBD]
 - demo of example implementation: [TBD]
-
-## About
 
 Category: Behavioral
 
@@ -516,8 +501,6 @@ Github
 
 - example implementation: [TBD]
 - demo of example implementation: [TBD]
-
-## About
 
 Category: Structural
 
