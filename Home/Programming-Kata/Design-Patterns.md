@@ -401,8 +401,8 @@ Related patterns
 
 Github
 
-- example implementation: [TBD]
-- demo of example implementation: [TBD]
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Command
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Command.cs
 
 Category: Behavioral
 
@@ -499,8 +499,8 @@ When to consider the command pattern
 
 Github
 
-- example implementation: [TBD]
-- demo of example implementation: [TBD]
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Composite
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Composite.cs
 
 Category: Structural
 
