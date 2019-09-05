@@ -78,9 +78,32 @@ note: there is an Object Adapter and a Class Adapter pattern
 - more details are in the geeksforgeeks source below
 
 Non-Pluralsight sources:
+
 - [wikipedia](https://en.wikipedia.org/wiki/Adapter_pattern)
 - [refactoring.guru](https://refactoring.guru/design-patterns/adapter)
 - [geeksforgeeks](https://www.geeksforgeeks.org/adapter-pattern/)
+
+Roles
+
+- Client: needs access to functionality in a class (Adaptee) that it can't work with
+    - expects to use a certain interface (the Target)
+    - needs functionality encapsulated by a class (Adaptee) that doesn't implement the Target interface
+- Target: the interface the Client expects to use
+- Adapter: "converts" the Adaptee's interface to the Target interface
+    - implements the Target interface
+    - holds a reference to the Adaptee
+    - when client calls Target interface, Adapter internally calls Adaptee's functionality
+- Adaptee: the class/interface that encapsulates the functionality the Client needs
+
+UML
+
+![uml design pattern adapter](Images/uml-design-pattern-adapter.png)
+
+Similar patterns
+
+- Decorator: dynamically adds responsibility to the interface by wrapping the original code
+- Delegation: support "composition over inheritance"
+- Facade: provides a simplified interface
 
 ## Pluralsight notes
 
@@ -128,7 +151,7 @@ Consequences
     - e.g. separate adaptees via separate concrete adapter implementations
 - can be difficult to override adaptee behavior (with object adapter)
     - must subclass adaptee and add overridden behavior
-    - then change conrete adapter implementation to refer to adaptee subclass
+    - then change concrete adapter implementation to refer to adaptee subclass
 
 demo ...
 
@@ -160,6 +183,10 @@ Non-Pluralsight sources:
 - [refactoring.guru](https://refactoring.guru/design-patterns/bridge)
 - [geeksforgeeks](https://www.geeksforgeeks.org/bridge-design-pattern/)
 
+UML
+
+![uml design pattern adapter](Images/uml-design-pattern-bridge.png)
+
 ## Pluralsight notes
 
 What is it
@@ -168,7 +195,7 @@ What is it
 
 ... demo
 
-What we built
+Roles
 
 - Abstraction (Manuscript)
     - abstraction over the main concept (something we want to read/print)
@@ -209,6 +236,10 @@ Non-Pluralsight sources:
 - [wikipedia](https://en.wikipedia.org/wiki/Builder_pattern)
 - [refactoring.guru](https://refactoring.guru/design-patterns/builder)
 - [geeksforgeeks](https://www.geeksforgeeks.org/builder-design-pattern/)
+
+UML
+
+![uml design pattern bridge](Images/uml-design-pattern-builder.png)
 
 ## Pluralsight notes
 
@@ -256,7 +287,7 @@ Refactoring to the Builder pattern
             - to follow same steps
             - to use a `SandwichBuilder` for the ingredients
 
-What we built
+Roles
 
 - a Director (sandwich maker class)
     - which contains logic (order of sandwich creation steps)
@@ -276,7 +307,7 @@ What we built
         - rather than a hierarchy of product types--this is not the purpose of the builder pattern
     - this should be a fairly complex object
         - a point of the Builder pattern is to bring stability and safe versatility to how we create a complex object
-        - if we are trying to create a simple object, the builder pattern probably introduces more complexity than its worth
+        - if we are trying to create a simple object, the builder pattern probably introduces more complexity than it's worth
 
 Variations (not the builder pattern)
 
@@ -306,6 +337,10 @@ Non-Pluralsight sources:
 - [wikipedia](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern)
 - [refactoring.guru](https://refactoring.guru/design-patterns/chain-of-responsibility)
 - [geeksforgeeks](https://www.geeksforgeeks.org/chain-responsibility-design-pattern/)
+
+UML
+
+![uml design pattern chain of responsibility](Images/uml-design-pattern-chain-of-responsibility.png)
 
 ## Pluralsight notes
 
@@ -391,6 +426,28 @@ Non-Pluralsight sources:
 - [refactoring.guru](https://refactoring.guru/design-patterns/command)
 - [geeksforgeeks](https://www.geeksforgeeks.org/command-pattern/)
 
+UML
+
+![uml design pattern command](Images/uml-design-pattern-command.png)
+
+Roles
+
+- Client
+    - creates and configures the Command object
+    - passes all request parameters including a receiver to the command object
+    - passes the command object to an Invoker
+- Invoker (a.k.a. Sender)
+    - has a reference to the command interface
+    - calls `execute()` (doesn't have to be "execute") on the command interface
+- Command Interface
+- Command Implementation
+    - implements the command interface and holds a reference to the receiver
+    - holds all state/context necessary to execute the command
+    - calls the action on the receiver
+- Receiver
+    - the object that executes the command
+    - this may likely be a business logic object
+
 ## Pluralsight notes
 
 Other common names for this Pattern: "Action" and "Transaction"
@@ -414,7 +471,7 @@ Applicability
 - validation
 - undo
 
-Roles
+Structure
 
 - client
     - just calls the command--not responsible for passing in arguments
@@ -468,6 +525,10 @@ Non-Pluralsight sources:
 - [wikipedia](https://en.wikipedia.org/wiki/Composite_pattern)
 - [refactoring.guru](https://refactoring.guru/design-patterns/composite)
 - [geeksforgeeks](https://www.geeksforgeeks.org/composite-design-pattern/)
+
+UML
+
+![uml design pattern composite](Images/uml-design-pattern-composite.png)
 
 ## Pluralsight notes
 
