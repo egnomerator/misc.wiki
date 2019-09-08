@@ -562,7 +562,7 @@ Github
 Category: Structural
 
 Non-Pluralsight sources:
-- [wikipedia](https://en.wikipedia.org/wiki/Composite_pattern)
+- [wikipedia](https://en.wikipedia.org/wiki/Decorator_pattern)
 - [refactoring.guru](https://refactoring.guru/design-patterns/decorator)
 - geeksforgeeks: [part 1](https://www.geeksforgeeks.org/decorator-pattern/), [part 2](https://www.geeksforgeeks.org/the-decorator-pattern-set-2-introduction-and-design/), [part 3](https://www.geeksforgeeks.org/decorator-pattern-set-3-coding-the-design/)
 
