@@ -178,7 +178,7 @@ Non-Pluralsight sources:
 
 UML
 
-![uml design pattern adapter](Images/uml-design-pattern-bridge.png)
+![uml design pattern bridge](Images/uml-design-pattern-bridge.png)
 
 ## Pluralsight notes
 
@@ -228,7 +228,7 @@ Non-Pluralsight sources:
 
 UML
 
-![uml design pattern bridge](Images/uml-design-pattern-builder.png)
+![uml design pattern builder](Images/uml-design-pattern-builder.png)
 
 ## Pluralsight notes
 
@@ -549,3 +549,58 @@ When to use
 - distribution
     - any time you need to distribute things among other things, the composite pattern might be appropriate
     - like in the demo for distributing gold
+
+# Decorator
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Decorator
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Decorator.cs
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Composite_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/decorator)
+- geeksforgeeks: [part 1](https://www.geeksforgeeks.org/decorator-pattern/), [part 2](https://www.geeksforgeeks.org/the-decorator-pattern-set-2-introduction-and-design/), [part 3](https://www.geeksforgeeks.org/decorator-pattern-set-3-coding-the-design/)
+
+UML
+
+![uml design pattern decorator](Images/uml-design-pattern-decorator.png)
+
+## Pluralsight notes
+
+Usage
+
+- Extend or alter the functionality of objects at runtime
+- Example use case: existing app lacks validation
+    - use decorator pattern to add validation functionality without modifying existing objects
+
+Intent
+
+- add functionality to existing objects dynamically
+- alternative to sub classing (which can lead to "class explosion")
+- flexible design
+- support OCP
+
+Applicability
+
+- legacy systems
+    - add new functionality without touching existing code
+- add functionality to UI controls
+- sealed classes
+
+Roles
+
+- Component: the base class or interface
+    - base for all concrete components as well as all decorators
+- Concrete Component
+    - inherits from Component
+    - the object to be decorated
+- Decorator
+    - also inherits from Component
+    - holds a reference to a Component
+- Concrete Decorator
+    - adds responsibilities to the wrapped component
