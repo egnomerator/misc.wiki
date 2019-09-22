@@ -1,5 +1,12 @@
 Pluralsight Course TOC: https://app.pluralsight.com/library/courses/patterns-library/table-of-contents
 
+- this is the main reference/source for the content in this article
+
+A few other quick references to mainly GoF design patterns
+- https://en.wikipedia.org/wiki/Software_design_pattern
+- https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_Type
+- http://www.blackwasp.co.uk/gofpatterns.aspx
+
 # Intro
 
 ## Design patterns are
@@ -81,6 +88,10 @@ Non-Pluralsight sources:
 - [refactoring.guru](https://refactoring.guru/design-patterns/adapter)
 - [geeksforgeeks](https://www.geeksforgeeks.org/adapter-pattern/)
 
+UML
+
+![uml design pattern adapter](Images/uml-design-pattern-adapter.png)
+
 Roles
 
 - Client: needs access to functionality in a class (Adaptee) that it can't work with
@@ -92,10 +103,6 @@ Roles
     - holds a reference to the Adaptee
     - when client calls Target interface, Adapter internally calls Adaptee's functionality
 - Adaptee: the class/interface that encapsulates the functionality the Client needs
-
-UML
-
-![uml design pattern adapter](Images/uml-design-pattern-adapter.png)
 
 Similar patterns
 
@@ -604,3 +611,141 @@ Roles
     - holds a reference to a Component
 - Concrete Decorator
     - adds responsibilities to the wrapped component
+
+# Event Aggregator
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: [TBD]
+- demo of example implementation: [TBD]
+- ... probably won't implement this in my [design patterns project](https://github.com/egnomerator/DesignPatterns)
+    - this is complex enough that i think i'd rather wait for a project that could make use of this pattern
+
+## Pluralsight notes
+
+Example
+
+- an order entry system with many screens
+    - screens: Order, Order Details, Order History, Shipping
+- each/all screens need to be notified when:
+    - an order is selected
+    - an order is created
+    - an order update is canceled
+    - an order is saved
+    - an order is deleted
+
+Intent
+
+- simplify event registration by providing a single centralized store
+    - makes it easier for subscribers to discover the events
+- reduce coupling between publishers and subscribers
+    - subscribers don't know about event source
+- reduce friction for introducing new events
+    - subscribers simply go to the event aggregator to get these events
+- reduce memory management issues related to eventing
+    - with .NET events, subscribers must unsubscribe themselves - not doing so results in memory leaks
+
+Event aggregator's job: to route from sources to subscribers
+
+Applicability
+
+- you are building a composite application
+    - composite app meaning multiple modules coordinating among each other, each performing different aspects of the app
+- you have complex screens or many screens
+- you have many publishers and subscribers
+- you have many events
+- new events are added frequently
+- static events are a red flag
+    - event aggregator might be a good solution for this problem
+
+Roles
+
+- Publishers: sources of events
+    - publishers only know about the aggregator (they don't know about subscribers)
+    - holds a reference to the aggregator
+- Event Aggregator
+    - sits in between publishers and subscribers
+    - observes all publishers and aggregates events
+- Subscribers: observe aggregator for events
+    - subscribers observe the aggregator (they don't know about publishers)
+    - holds a reference to the aggregator
+
+How to use
+
+- publishers and subscribers each hold a reference to the aggregator
+- publishers call aggregator's publication methods to notify subscribers
+- subscribers call aggregator's subscription methods to receive notifications
+
+Consequences
+
+- complete decoupling of publishers and subscribers
+    - can reuse the components in other applications
+    - easier to test the components
+- much more easy to add new events (Types) in the system (OCP)
+- reduced memory leaks
+
+Known variations
+
+- StoryTeller - http://storyteller.tigris.org/
+- MVVM Light - mvvmlight.codeplex.com
+- Prism - microsoft.com/prism
+
+Related Patterns
+
+- Pub/Sub - http://en.wikipedia.org/wiki/Publish/subscribe
+    - more for situations where there is a physical boundary between parties
+    - event aggregator is in memory
+- Observer - http://en.wikipedia.org/wiki/Observer_pattern
+
+More info:
+
+- https://martinfowler.com/eaaDev/EventAggregator.html
+- http://codebetter.com/blogs/jeremy.miller/archive/2009/07/23/how-i-m-using-the-event-aggregator-pattern-in-storyteller.aspx
+- https://docs.microsoft.com/en-us/previous-versions/msp-n-p/ff921122(v=pandp.40)#event-aggregation
+
+# Facade
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Facade
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Facade.cs
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Facade_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/facade)
+- [geeksforgeeks](https://www.geeksforgeeks.org/facade-design-pattern-introduction/)
+
+UML
+
+![uml design pattern facade](Images/uml-design-pattern-facade.png)
+
+Roles
+
+- Client
+    - doesn't access subsystem classes directly--works through Facade interface
+    - depends only on the simple Facade interface and is independent of the complex subsystem
+- Facade
+    - an interface to the subsystem
+- Subsystem
+    - the complex API/interface/class/classes providing the functionality the client needs
+
+## Pluralsight notes
+
+Intent (a few possible reasons)
+
+- provide a purpose-driven interface to a large body of code or interface
+- provide a simplified interface to make a complex body of code or interface easier to consume
+- provide a unified interface to functionality that is spread among complex object interactions
+- wrap a poorly designed API in a better one
+
+Consequences
+
+- use of existing API is simplified
+- the full capability of the underlying APIs will often not be available through the facade
+- the facade may need to be updated (or a new one created) to expose more underlying functionality
