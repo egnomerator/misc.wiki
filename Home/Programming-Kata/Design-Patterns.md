@@ -191,7 +191,7 @@ UML
 
 What is it
 
-- it "decouples an abstraction from its implementation so the two can vary independently" - GOF
+- it "decouples an abstraction from its implementation so the two can vary independently" - GoF
 
 Roles
 
@@ -241,7 +241,7 @@ UML
 
 Overview
 
-> Separates the construction of a complex object from its representation so that the same construction process can create different representations - GOF
+> Separates the construction of a complex object from its representation so that the same construction process can create different representations - GoF
 - i.e. separate data from logic, reuse the logic
 - an analogy - getting a sandwich from subway
     - a series of questions and answers as they build the sandwich with the ingredients per question
@@ -522,7 +522,7 @@ UML
 
 ## Pluralsight notes
 
-> Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly - GOF
+> Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly - GoF
 
 Example: email groups
 - we treat an individual email address the same as we treat an email group
@@ -749,3 +749,81 @@ Consequences
 - use of existing API is simplified
 - the full capability of the underlying APIs will often not be available through the facade
 - the facade may need to be updated (or a new one created) to expose more underlying functionality
+
+# Factory
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Factory
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Factory.cs
+
+Category: Creational
+
+Non-Pluralsight sources:
+- wikipedia: [Factory Method](https://en.wikipedia.org/wiki/Factory_method_pattern) and [Abstract Factory](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
+- refactoring.guru: [Factory Method](https://refactoring.guru/design-patterns/factory-method) and [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
+- geeksforgeeks: [Factory Method](https://www.geeksforgeeks.org/design-patterns-set-2-factory-method/) and [Abstract Factory](https://www.geeksforgeeks.org/abstract-factory-pattern/)
+
+UML
+
+![uml design pattern factory](Images/uml-design-pattern-factory.png)
+
+Roles: Factory Method
+
+- Product Interface (or abstract class)
+- Concrete Products
+- Creator Interface (or abstract class)
+- Concrete Creators
+
+Roles: Abstract Factory
+
+- Product Interfaces (or abstract classes)
+- Concrete Products
+- Creator Interfaces (or abstract classes)
+- Concrete Creators
+- Client (holds reference to abstract factory)
+
+## Pluralsight notes
+
+Motivating Example
+
+- Unsure which concrete implementation of an interface i want
+- want to separate the creation of an object from its representation
+- lots of if/else/switch block deciding which type to instantiate
+
+Intent
+
+- separate the creation of an object from the decision of which object to create
+- add new classes and functionality without breaking OCP
+- store which object to create outside of the program
+
+### Factory method
+
+> Define an interface for creating an object, but let the subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to subclasses.
+> 
+> \- GoF
+
+- define an interface (or abstract base class) for factory types to implement
+- defer object creation to multiple factories that implement the factory interface
+
+Advantages
+
+- eliminate references to concrete classes
+    - both factories and objects created by the factories implement interfaces--the interfaces are ferenced
+- concrete factories can be inherited to provide even more specialization
+- rules for object initialization are centralized
+
+Disadvantages
+
+- may need to create a factory just to get a concrete class delivered
+- inheritance hierarchy gets deeper with coupling between concrete factories and created classes
+
+### Abstract Factory
+
+> Provide an interface for creating families of related or dependent objects without specifying their concrete classes.
+> 
+> \- GoF
+
+- now a concrete factory could implement any number of different types of objects within its "family" of types
