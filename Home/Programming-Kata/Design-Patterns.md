@@ -1,6 +1,10 @@
+# Sources
+
 Pluralsight Course TOC: https://app.pluralsight.com/library/courses/patterns-library/table-of-contents
 
 - this is the main reference/source for the content in this article
+
+*Design Patterns: Elements of Reusable Object-Oriented Software*
 
 A few other quick references to mainly GoF design patterns
 - https://en.wikipedia.org/wiki/Software_design_pattern
@@ -37,13 +41,28 @@ Kent Beck and Ward Cunningham presented patterns at OOPSLA in 1987
 
 ## Pattern Language
 
+Classification criteria (from the GoF book)
+
+1. Purpose (e.g. creational, structural, behavioral)
+1. Scope: pattern applies primarily to classes or to objects (most patterns are in the object scope)
+
 Categories or Classifications of Named Design Patterns
 
-- Creational
-- Structural
-- Behavioral
-- Security
+- **Creational**: abstract the instantiation process
+    - main concepts:
+        - encapsulate knowledge about which concrete classes the system uses
+        - hide how instances of these concrete classes are created and combined
+    - creational object patterns defer object creation to another object
+    - creational class patterns: defer object creation to a subclasses
+- **Structural**: the composition of classes or objects to form larger structures
+    - structural object patterns: describe ways to compose objects to realize a new functionality
+    - structural class patterns: use inheritance to compose interfaces or implementations
+- **Behavioral**: concerned with algorithms, assignment of responsibility between objects, and communication between objects and classes
+    - help to shift focus away from the flow of control and onto the way objects are interconnected
+    - behavioral object patterns: use object composition rather than inheritance
+    - behavioral class patterns: use inheritance to distribute behavior between classes
 - Concurrency
+- Security
 - Sql
 - User Interface
 - Relational
@@ -276,10 +295,10 @@ Refactoring to the Builder pattern
 - Problem 3: different constructions
     - right now we can't support safely creating multiple types of sandwich
     - create a `SandwichBuilder` class
-        - this class will provide a common interface to force sub classes
+        - this class will provide a common interface to force subclasses
             - to have all required info for each step (ingredients)
     - create a `SandwichMaker` class
-        - this class will provide a common interface to force sub classes
+        - this class will provide a common interface to force subclasses
             - to follow same steps
             - to use a `SandwichBuilder` for the ingredients
 
@@ -588,7 +607,7 @@ Usage
 Intent
 
 - add functionality to existing objects dynamically
-- alternative to sub classing (which can lead to "class explosion")
+- alternative to subclassing (which can lead to "class explosion")
 - flexible design
 - support OCP
 
@@ -811,7 +830,7 @@ Intent
 Advantages
 
 - eliminate references to concrete classes
-    - both factories and objects created by the factories implement interfaces--the interfaces are ferenced
+    - both factories and objects created by the factories implement interfaces--the interfaces are referenced
 - concrete factories can be inherited to provide even more specialization
 - rules for object initialization are centralized
 
@@ -827,3 +846,81 @@ Disadvantages
 > \- GoF
 
 - now a concrete factory could implement any number of different types of objects within its "family" of types
+
+# Flyweight
+
+## Non-Pluralsight notes
+
+Github
+
+- example implementation: https://github.com/egnomerator/DesignPatterns/tree/master/src/DesignPatterns/DesignPatterns/Implementations/Flyweight
+- demo of example implementation: https://github.com/egnomerator/DesignPatterns/blob/master/src/DesignPatterns/DesignPatterns/Demos/Flyweight.cs
+
+Category: Structural
+
+Non-Pluralsight sources:
+- [wikipedia](https://en.wikipedia.org/wiki/Flyweight_pattern)
+- [refactoring.guru](https://refactoring.guru/design-patterns/flyweight)
+- [geeksforgeeks](https://www.geeksforgeeks.org/flyweight-design-pattern/)
+
+UML
+
+![uml design pattern flyweight](Images/uml-design-pattern-flyweight.png)
+
+Roles (from GoF)
+
+- Flyweight interface
+    - the interface allows flyweights to receive and act on extrinsic state
+- Concrete Flyweight with intrinsic state
+    - implements the flyweight interface
+    - contains intrinsic state, if any
+    - must be sharable and independent of context
+- Unshared Flyweight (not necessarily always used)
+    - implements the flyweight interface, but is not sharable (the interface enables sharing but does not enforce sharing)
+    - it's common for unshared flyweight objects to have child flyweight (shared) objects (e.g. row and column classes containing character flyweights)
+- Flyweight factory
+    - creates and manages flyweight objects
+        - commonly uses something like a dictionary to enable looking up flyweights
+        - could include reclaiming memory of flyweights no longer needed, but not necessarily, especially if the number of flyweights needed is fixed and small
+    - ensures flyweights are shared properly by providing an existing instance or creating one if none exists
+- Client
+    - client must obtain flyweights exclusively through the flyweight factory (must never instantiate one directly)
+    - maintains a reference to flyweights
+    - computes or stores extrinsic state of flyweights
+    - responsible for passing extrinsic state to the flyweight
+
+GoF Notes
+
+- Intent
+    - use sharing to support large numbers of fine-grained objects efficiently
+- Motivation
+    - document editor example - using objects to represent text characters
+        - representing each character as an object allows for fine-grained flexibility
+        - this approach poses memory and other run-time overhead concerns as documents grow in length
+    - flyweight describes how to share objects to allow fine-grained flexibility without prohibitive cost
+- What is a Flyweight
+    - a shared object that can be used in multiple contexts simultaneously
+    - **intrinsic state**: sharable state; stored in the flyweight; independent of context
+    - **extrinsic state**: not sharable; not stored in flyweight; depends on and varies with context
+    - in the doc editor example:
+        - the flyweight's intrinsic (stored/shared) state is the character
+        - the extrinsic (passed-in) state is the coordinate position and styling
+        - each occurrence of a given character refers to the flyweight instance within the shared pool of flyweight objects
+
+## Pluralsight notes
+
+Intent
+
+- reduce memory costs for large number of objects
+- share objects to be used in multiple contexts simultaneously
+- retain object oriented granularity and flexibility
+
+Consequences
+
+- replace large groups of objects by a few shared objects
+    - achieved by
+        - identifying and extracting out extrinsic state and requiring it to be passed in during runtime
+        - using a flyweight factory to control the creation and sharing of instances
+- memory savings
+    - reduced by using fewer instances
+    - reduced by computing extrinsic state rather than storing it
