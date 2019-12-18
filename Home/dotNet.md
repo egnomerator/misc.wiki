@@ -4,6 +4,8 @@
 
 [[C#]]
 
+[[Life Cycle]]
+
 [[LocalDB]]
 
 [[Solution And Project Renaming]]

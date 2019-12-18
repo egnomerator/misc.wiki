@@ -1,43 +1,22 @@
-# Summary of Professional Projects From [[2015 to 2018]]
+# Summary of Professional Projects
 
-click this link for descriptions of greater detail:  [[2015 to 2018]]
+## Created an internal data hosting information system opening a new annual recurring revenue stream averaging over $2 million
 
-## Created an internal data hosting management platform opening a new recurring annual revenue stream averaging two million dollars
-
-### Summary
-
-- A web UI enables internal employees to request, rapidly inspect, compare, and manage reports, and configure automated reporting
-- A later update that depends on a new web service (described below) enables automated billing from this same Web UI
-- Queue-based complex processing enabled granular reporting of billable internally-hosted data on a per-customer basis
+- Business need: to track over 150 TB of customer data hosted internally on our high-performance SAN to enable billing monthly for secure hosting
+- Created this application as an onboarding project which became one of the software team’s premier internal software products
+- Designed the application to be workflow-independent, configurable, and automatable to enable users to spend minimal manual effort
+- Implemented a web UI enabling internal employees to request, rapidly inspect, compare, and manage reports, and to configure automated reporting
+- Implemented queue-based complex backend processing for granular reporting of billable internally-hosted data on a per-customer, per-project basis
+- A later update that depends on a new internal web service (described next) enables automated billing from this application’s web UI
 - C#, .NET Framework, ASP.NET MVC, SQL Server, IIS, HTML, CSS, JavaScript, jQuery, Ajax
-
-### Details
-
-- As a part of my employer's suite of services, we needed a way to report to and bill customers for their data we hosted internally
-- This new reporting system resulted in a new recurring annual revenue stream averaging two million dollars
-- ASP.NET MVC 4 Web App hosted on IIS, with Razor Views, written in C#, HTML, CSS, JS, and frequent use of Ajax
-- BLL: Written in C#, this layer is keeping the logic that handles complex business rules separated from persistence and presentation layers
-- DAL: Written in C# using ADO.NET and utilizing the repository pattern to logically separate calls to various SQL Server instances and databases. Some of these DAL methods call to stored procedures, and some utilize inline T-SQL parameterized queries
-- One SQL Server database serves as persistence for the web app
-- Multiple C# server-side processing console applications for file scanning, email notifications, and nightly data syncing
 
 ## Created a scalable on-premises web service that submits billing charges from internal systems to the company cloud-based ERP system
 
-### Summary
-
-- The service exposes a REST API and logs, transforms, and submits automated billing charges by consuming the ERP’s SOAP API
-- Created an HTTP client library for client applications to reference and utilize when sending requests to the web service
-- C#, .NET Framework, ASP.NET MVC Core, web API supporting XML and JSON, Azure Service Fabric, NetSuite’s SuiteTalk WSDL
-
-### Details
-
-- Every month, employees had to manually enter the report data (produced by the above reporting system) in NetSuite for billing
-- Created a new internal web service enabling the users to send report data to NetSuite directly from the reporting system
-- This web service is written in C#, runs as a self-hosted application on an on-premises Azure Service Fabric cluster and utilizes various SF libraries and ASP.NET Core libraries
-- This web service exposes a REST API to internal applications, validates the requests, and transforms them into web requests compliant with NetSuite's WSDL
-- The web service captures EventSource events and sends structured log data via Microsoft Diagnostics EventFlow to an Elasticsearch cluster
-- Created an API client library for any application to reference that needed to submit HTTP requests to this web service
-- Created a large body of documentation including a product roadmap, NetSuite research, MSA and ASF research, an API contract
+- Business need: to eliminate manual errors and save hours of manual processing by centralizing and automating monthly billing
+- Researched and selected the solution’s technology stack, architected and implemented the software solution, and owned its ongoing SDLC
+- The service exposes a REST API and logs, validates, transforms, and submits automated billing charges by consuming the ERP’s SOAP API
+- Created an HTTP client library for client applications to reference allowing them to interact with simple POCOs to consume this internal web service
+- C#, .NET Framework, ASP.NET MVC Core, Azure Service Fabric, web API supporting XML and JSON, NetSuite’s SuiteTalk SOAP web service and XSD
 
 ## New Web API Collaboration
 
@@ -56,3 +35,9 @@ click this link for descriptions of greater detail:  [[2015 to 2018]]
     - React.js written in ES6 and JSX for designing reusable JavaScript components
     - NPM running Webpack using Babel for transpilation
     - Fetch API for Ajax
+
+## Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
+
+- Major refactoring: removed dead code, refactored existing core functionality to reduce dependencies and enable safely adding key functionality
+- Implemented bulk processing in parallel enabling users to run the app unattended and reducing processing time to a fraction of the original time
+- C#, .NET Framework, Windows Forms
