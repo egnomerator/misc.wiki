@@ -15,9 +15,7 @@ Some initial notes:
 
 # GRASP Summary
 
-source:
-- from book inside front cover
-- 3rd column contains related notes from the wikipedia source
+source--book inside front cover
 
 ## General Responsibility Assignment Software Patterns or Principles (GRASP)
 
