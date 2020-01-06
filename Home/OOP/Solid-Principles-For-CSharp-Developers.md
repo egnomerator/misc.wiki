@@ -4,15 +4,15 @@
 
 - https://app.pluralsight.com/library/courses/csharp-solid-principles/table-of-contents
 
-S - SRP - ingle Responsibility Principle
+S - SRP - Single Responsibility Principle
 
-O - OCP - pen-Closed Principle
+O - OCP - Open-Closed Principle
 
-L - LSP - iskov Substitution Principle
+L - LSP - Liskov Substitution Principle
 
-I - ISP - nterface Segregation Principle
+I - ISP - Interface Segregation Principle
 
-D - DIP - ependency Inversion Principle
+D - DIP - Dependency Inversion Principle
 
 When to apply these principles?
 - attempting to apply always can be a form of premature optimization
