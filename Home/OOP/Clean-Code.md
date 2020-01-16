@@ -232,7 +232,7 @@ class DtaRcrd102
 to
 
 ```java
-class DtaRcrd102
+class Customer
 {
     private Date generationTimeStamp;
     private Date modificationTimeStamp;
