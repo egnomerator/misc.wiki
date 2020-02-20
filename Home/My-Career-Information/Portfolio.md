@@ -1,9 +1,9 @@
 # Summary of Professional Projects
 
-## Created an internal data hosting information system opening a new annual recurring revenue stream averaging over $2 million
+## Created an internal data hosting information system opening a new recurring revenue stream averaging over $2 million annually
 
 - Business need: to track over 150 TB of customer data hosted internally on our high-performance SAN to enable billing monthly for secure hosting
-- Created this application as an onboarding project which became one of the software team’s premier internal software products
+- Created this application as an onboarding project and developed it to become one of the software team’s premier internal software products
 - Designed the application to be workflow-independent, configurable, and automatable to enable users to spend minimal manual effort
 - Implemented a web UI enabling internal employees to request, rapidly inspect, compare, and manage reports, and to configure automated reporting
 - Implemented queue-based complex backend processing for granular reporting of billable internally-hosted data on a per-customer, per-project basis
@@ -17,6 +17,12 @@
 - The service exposes a REST API and logs, validates, transforms, and submits automated billing charges by consuming the ERP’s SOAP API
 - Created an HTTP client library for client applications to reference allowing them to interact with simple POCOs to consume this internal web service
 - C#, .NET Framework, ASP.NET MVC Core, Azure Service Fabric, web API supporting XML and JSON, NetSuite’s SuiteTalk SOAP web service and XSD
+
+## Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
+
+- Major refactoring: removed dead code, refactored existing core functionality to reduce dependencies and enable safely adding key functionality
+- Implemented bulk processing in parallel enabling users to run the app unattended and reducing processing time to a fraction of the original time
+- C#, .NET Framework, Windows Forms, TPL, Cooperative Cancellation
 
 ## New Web API Collaboration
 
@@ -35,9 +41,3 @@
     - React.js written in ES6 and JSX for designing reusable JavaScript components
     - NPM running Webpack using Babel for transpilation
     - Fetch API for Ajax
-
-## Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
-
-- Major refactoring: removed dead code, refactored existing core functionality to reduce dependencies and enable safely adding key functionality
-- Implemented bulk processing in parallel enabling users to run the app unattended and reducing processing time to a fraction of the original time
-- C#, .NET Framework, Windows Forms

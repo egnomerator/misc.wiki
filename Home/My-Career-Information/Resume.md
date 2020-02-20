@@ -4,15 +4,15 @@ Nashville, TN | https://www.egnomerator.dev
 
 **SOFTWARE ENGINEER – LEGILITY**, Nashville TN, September 2014 to Present
 
-Notable Projects (see [Portfolio](https://github.com/egnomerator/misc/wiki/Portfolio))
+Notable Projects (Professional Portfolio: https://github.com/egnomerator/misc/wiki/Portfolio)
 
-- Created an internal data hosting information system opening a new annual recurring revenue stream averaging over $2 million
+- Created an internal data hosting information system opening a new recurring revenue stream averaging over $2 million annually
 - Created a scalable on-premises web service that submits billing charges from internal systems to the company cloud-based ERP system
 - Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
 
 Main Responsibilities
 
-- Create, update, and maintain internal and customer-facing software solutions; elicit requirements from stakeholders
+- Create, update, and maintain internal and customer-facing software solutions, elicit requirements from stakeholders
 - Design and implement features, bug fixes, unit and integration tests, mocking, local test DB setup/teardown
 - Research viable software technologies and create POCs, refactor to patterns, perform PR reviews
 - Create technical documentation of software engineering SOPs, projects, user guides, and KB articles
@@ -36,9 +36,11 @@ Defined and implemented operations processes supporting service and sales for a 
 
 **PROFESSIONAL DEVELOPMENT**
 
-Earned CompTIA A+ certification (2015)
+Public record https://www.youracclaim.com/users/dan-mckisic/badges:
 
-Passed Microsoft exam (2019)—exam 70-486: Developing ASP.NET MVC Web Applications—working toward MCSA and MCSD
+(2015) CompTIA A+ certification, (2019) Passed Microsoft exam—exam 70-486: Developing ASP.NET MVC Web Applications
+
+Certifications on the radar: MCSA, MCSD, CompTIA Network+
 
 Personal Projects (https://github.com/egnomerator): ASP.NET MVC Web App with Redis, Xamarin iOS app, https://www.egnomerator.dev/
 
