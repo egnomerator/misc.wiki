@@ -7,7 +7,7 @@ Nashville, TN | https://www.egnomerator.dev
 Notable Projects (Professional Portfolio: https://github.com/egnomerator/misc/wiki/Portfolio)
 
 - Created an internal data hosting information system opening a new recurring revenue stream averaging over $2 million annually
-- Created a scalable on-premises web service that submits billing charges from internal systems to the company cloud-based ERP system
+- Created a scalable on-premises web service that submits billing charges from internal systems to the company cloud-based ERP system, currently migrating this solution to Azure to support international workloads
 - Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
 
 Main Responsibilities

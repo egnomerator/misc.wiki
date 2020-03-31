@@ -16,6 +16,8 @@
 - Researched and selected the solution’s technology stack, architected and implemented the software solution, and owned its ongoing SDLC
 - The service exposes a REST API and logs, validates, transforms, and submits automated billing charges by consuming the ERP’s SOAP API
 - Created an HTTP client library for client applications to reference allowing them to interact with simple POCOs to consume this internal web service
+- Deployed a standalone (on-premises) Azure Service Fabric cluster to host the stateless reliable web service
+- Currently migrating this solution to Azure to support international workloads, automating resource management with PowerShell and ARM templates
 - C#, .NET Framework, ASP.NET MVC Core, Azure Service Fabric, web API supporting XML and JSON, NetSuite’s SuiteTalk SOAP web service and XSD
 
 ## Overhauled a legacy application eliminating manual processing errors and saving the operations department hundreds of man-hours annually
