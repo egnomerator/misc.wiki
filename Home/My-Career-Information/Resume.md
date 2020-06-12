@@ -2,7 +2,7 @@
 
 Nashville, TN | https://www.egnomerator.dev
 
-**SOFTWARE ENGINEER – LEGILITY**, Nashville TN, September 2014 to Present
+**SOFTWARE ENGINEER (100% Remote) – LEGILITY**, Nashville TN, September 2014 to Present
 
 Notable Projects (Professional Portfolio: https://github.com/egnomerator/misc/wiki/Portfolio)
 
@@ -50,4 +50,4 @@ Each year, complete over 15 Pluralsight courses, read 3-5 software engineering b
 
 **EDUCATION**
 
-Bachelor of Science Degree in Accounting from Bob Jones University, Minor in Organizational Communication
+Bachelor of Science Degree in Accounting from Bob Jones University, Minor in Organizational Communication (graduated May 2007)
