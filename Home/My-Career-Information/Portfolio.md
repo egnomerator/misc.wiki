@@ -6,7 +6,7 @@
 - Created this application as an onboarding project and developed it to become one of the software team’s premier internal software products
 - Designed the application to be workflow-independent, configurable, and automatable to enable users to spend minimal manual effort
 - Implemented a web UI enabling internal employees to request, rapidly inspect, compare, and manage reports, and to configure automated reporting
-- Implemented queue-based complex backend processing for granular reporting of billable internally-hosted data on a per-customer, per-project basis
+- Implemented queue-based complex backend processing for granular reporting of billable internally hosted data on a per-customer, per-project basis
 - A later update that depends on a new internal web service (described next) enables automated billing from this application’s web UI
 - C#, .NET Framework, ASP.NET MVC, SQL Server, IIS, HTML, CSS, JavaScript, jQuery, Ajax
 
