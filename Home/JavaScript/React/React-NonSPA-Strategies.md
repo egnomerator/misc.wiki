@@ -145,7 +145,8 @@ const myReactComponent = React.createElement(MyComponent, {name: "Charlie"});
 
 ReactDOM.render(myReactComponent, container);
 
-// 2ND EXAMPLE - SAME AS ABOVE BUT WITH JSX ... IMPORTANT NOTE - cannot use JSX without a transpiler which is not included in the React CDN scripts
+// 2ND EXAMPLE - SAME AS ABOVE BUT WITH JSX ... 
+//  - IMPORTANT NOTE - cannot use JSX without a transpiler which is not included in the React CDN scripts
 
 class MyComponent extends React.Component{
     render(){
