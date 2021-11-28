@@ -301,11 +301,14 @@ function renderShoppingCart(container, props) {
     )
 }
 
-const Components = { // this is the Components API object
+// this is the Components API object
+const Components = {
     renderShoppingCart: function (container, props){ renderShoppingCart(container, props); }
 }
 
-export default Components // here we are exporting the Components API (this is ONLY available to be imported by other modules--it's not available globally)
+// here we are exporting the Components API
+// (this is ONLY available to be imported by other modules--it's not available globally)
+export default Components
 ```
 
 **example (part 2):** exposing a global API object called `ClientApp` which contains a `Components` API with a `renderShoppingCart` method
@@ -314,7 +317,8 @@ export default Components // here we are exporting the Components API (this is O
 import { default as Components } from "./components"; // this is the Components API module defined above
 
 // MANUAL OPTION - START
-// this exposes an object (containing the Components API) globally by assigning it to a new "ClientApp" variable on the global scope
+// this exposes an object (containing the Components API) globally
+// by assigning it to a new "ClientApp" variable on the global scope
 const clientApp = {
     Components: Components
 }
@@ -323,7 +327,9 @@ globalThis.ClientApp = clientApp;
 // MANUAL OPTION - END
 
 // WEBPACK OPTION
-// this exports an object containing the Components API - configure webpack to expose this as a global "ClientApp" variable with webpack's "library" configuration property
+// this exports an object containing the Components API
+//  - configure webpack to expose this object as a global "ClientApp" variable
+//  - with webpack's "library" configuration property
 export { Components }
 ```
 
@@ -349,8 +355,11 @@ var webPackConfig = {
 **example (part 4):** calling that API from a classic script to render the component
 
 ```js
-var props = getShoppingCartDependencies(); // this is just any JavaScript function that represents getting any dependencies the React component needs
+// this is just any JavaScript function that represents getting any dependencies the React component needs
+var props = getShoppingCartDependencies();
+
 var container = document.getElementById("containerId");
+
 // calling the globally available API here
 ClientApp.Components.renderShoppingCart(container, props);
 ```
