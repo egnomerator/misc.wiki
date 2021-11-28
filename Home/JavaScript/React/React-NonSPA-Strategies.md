@@ -333,7 +333,7 @@ globalThis.ClientApp = clientApp;
 export { Components }
 ```
 
-**example (part 3):** webpack.config.js output configuration for exposing the API (source: https://webpack.js.org/guides/author-libraries/#expose-the-library)
+**example (part 3):** (only if using webpack option) webpack.config.js output configuration for exposing the API (source: https://webpack.js.org/guides/author-libraries/#expose-the-library)
 
 ```js
 var webPackConfig = {
