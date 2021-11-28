@@ -47,6 +47,8 @@
     * [[Miscellaneous Scenarios]]
       * [[Confusion with this and Globals in Node.js]]
       * [[Prototype Linkage Helper Function]]
+    * [[React]]
+      * [[React NonSPA Strategies]]
   * [[MSA]]
     * [[Service Fabric]]
       * [[ETW Providers]]
