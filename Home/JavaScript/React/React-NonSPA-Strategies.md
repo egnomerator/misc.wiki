@@ -1,6 +1,4 @@
-# How to Use React in a Traditional Web Application (Non-SPA)
-
-## FIRST, a lot of context
+# How to Use React in a Traditional Web Application (Non-SPA) ... but first, a lot of context
 
 React is most commonly discussed in the context of SPAs
 
