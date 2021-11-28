@@ -2,4 +2,6 @@
 
 [[Miscellaneous Scenarios]]
 
+[[Modern JavaScript Tooling]]
+
 [[React]]
