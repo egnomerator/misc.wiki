@@ -51,6 +51,7 @@
       * [[Build Tools]]
       * [[Development Tools]]
     * [[React]]
+      * [[Introduce React Incrementally]]
       * [[React NonSPA Strategies]]
   * [[MSA]]
     * [[Service Fabric]]
