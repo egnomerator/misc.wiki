@@ -1,10 +1,6 @@
 # Introduce React Incrementally
 
-This documentation assumes the reader is already aware of the benefits of React
-
-- so there's no intention of trying to convince someone it's good
-
-# What's this "incremental" stuff about?
+## What's this "incremental" stuff about?
 
 We typically think "build a React App" rather than "use the JavaScript library React"
 
@@ -50,50 +46,70 @@ If using React, do we always have to write a "React App"? ... What if ...
 
 # A Specific Approach to Use React Incrementally in a .NET Core Web App
 
-I'm a .NET full stack developer, so my goal is using React in a .NET Core web app
-
-My goal with the approach below is to facilitate using React in the following scenarios
-
-- at the time of creating a brand new .NET Core web app
-- to begin introducing React into an existing .NET Core web app
-    - this web app could already be using jQuery and jQuery plugins and/or other JavaScript libraries
-
-With zero/few tweaks, the approach could easily work in a wider range of application design scenarios.
-
 ## Prerequisites
 
 - NVM (optional) - i recommend using NVM to install/uninstall multiple Node.js versions and easily switch between versions
 - Node.js (recommend LTS version; recommend all team members on same version)
+    - the version i used for the reference starter app (below) is v14.17.5 with NPM v6.14.14
 - NPM (this is installed as a tool that comes with Node.js)
 
-## Helpful Reference Project
+## Helpful Reference Solution
 
-https://github.com/egnomerator/LibReactComponentsStarter
+This reference solution is ready to be cloned and ran.
 
-- that github repo has a helpful README file
-- it is a good reference tool to help the below information make sense
+**the solution:** https://github.com/egnomerator/LibReactComponentsStarter
 
-## High-level steps
+- there's a readme to help get started with the solution
+- has the minimum NPM packages to support
+    - ES6 modules, React, JSX, TypeScript, Jest unit testing, and watch mode (for unit testing and/or debugging)
+    - a solid build process that is consistent across build scenarios
+- has the minimum NPM packages as prod dependencies (just React)
+- uses the folder and file structure that i've like most after looking at different common approaches
+- defines a React components API for the rest of the app to use (webpack exposes it globally)
+- demonstrates how to pass dependencies to React via this components API
+- demonstrates how to enable React to use an Ajax library without having to use another NPM package
+    - it's common that React apps use an NPM package like axios for Ajax calls
+    - i prefer to minimize the use of NPM dependencies
+    - so i defined an object with a specific set of web API Ajax calls and passed this to React
+        - this web API object uses jQuery Ajax--so React is using jQuery for its Ajax calls
 
-- open your existing .NET Core web app (or create a new one)
+## Setting up the React components API
+
+A key part of the above solution is global API that provides the ability to render an area of the page via React
+
+**source:** https://github.com/egnomerator/misc/wiki/React-NonSPA-Strategies#how-to-use-react-in-a-non-spa-application---option-classic-scripts--a-global-libraryapi-exposing-react-module-scripts
+
+- this source is where i explain how i'm setting up the API for the rest of the app to use
+- the reference solution demonstrates this approach
+
+## Project Root
+
+(the reference app is already setup with these steps)
+
 - add config files to Project Root folder (so at same folder level as the `wwwroot` folder)
-    - in separate doc for config files and npm package installs
-    - keep this small--create separate document for this config setup--reference it here
     - package.json
+    - package-lock.json
     - webpack.config.js
     - babel.config.js
-    - tsconfig.json
+    - tsconfig.json (for IDE intellisense support)
+        - tsconfigbld.json (for build process type-checking)
+        - tsconfigdts.json (for build producing declaration files--i don't have plans to use this though)
+        - note that these 2 files for "bld" and "dts" use the "extends" property referencing the main tsconfig.sjon file
+            - using this extends property means, use the referenced config but override with any differences specified in this file
 - install NPM packages
-    - in separate doc for config files and npm package installs
-    - keep this small--create separate document for this config setup--reference it here
     - IF already have a package.lock file, use `npm ci` to install
-    - need detail
+    - otherwise i recommend
+        - install all npm packages with the --save-exact flag
+        - definitely install all devDependencies with the --save-dev flag
 - update .csproj (incorporate JavaScript build process into .NET build process)
-- add `wwwroot` folder to the Project Root folder
+- add `wwwroot` folder to the Project Root folder if not already there
     - this step is probably not needed--the folder is probably already in the project
-- create a `wwwroot/app` folder and contained folder/file structure (see next sections for folder/file structures)
+- create a `wwwroot/app` folder
+- and the folder/file structure under `wwwroot/app` folder (see next sections for folder/file structures)
 
 ## The folder/file structure
+
+(the reference app is already setup with this folder/file structure)
 
 Top level folder: `wwwroot/app` with 2 sub-folders
 
@@ -114,6 +130,8 @@ The following structure under `wwwroot/app/src`:
 - remaining features
 
 ## React Feature folder/file structure
+
+(the reference app is already setup with this folder/file structure)
 
 **A Feature**
 
@@ -144,6 +162,8 @@ Let's apply the folder structure for our feature--just the feature folder and th
     - it could contain buttons for editing, deleting, or viewing details of the item
 
 ## React Component folder/file structure
+
+(the reference app is already setup with this folder/file structure)
 
 Capitalization: React component folders names are Pascal case--because React component names must be Pascal case
 
