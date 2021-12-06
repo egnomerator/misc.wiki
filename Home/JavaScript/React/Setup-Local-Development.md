@@ -23,6 +23,13 @@
     - why
         - prevent the automatic way that VS restores NPM packages
         - limit restoring NPM packages to the specific way the project is configured to
+4. Turn off ReSharper for JavaScript and TypeScript (I recommend)
+    - I turn off ReSharper specifically and only for JavaScript and TypeScript files
+    - thankfully, there is really great built-in support already
+    - why
+        - ReSharper only supports up to v3.0 of TypeScript (source: https://www.jetbrains.com/help/resharper/ReSharper_by_Language__TypeScript.html)
+        - it was giving distracting, incorrect warnings
+    - I tried numerous different configuration tweaks with no luck and then found the above source about ReSharper's limited support
 
 now you're all set with Visual Studio ... what if you prefer VSCode?
 
