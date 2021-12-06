@@ -104,6 +104,9 @@ NPM config files for an Application
     - this command is mainly intended for continuous integration
     - also, after cloning a repository, use this NPM command to download an **EXACT** copy of the full dependency tree based on this lock file
         - doing this will ensure that all developers are developing off of the same dependency tree
+
+### a helpful way to check for exact package versions
+
 - regex search for detecting non-exact semantic version references in package-lock
     - this is a helpful PR step--if i'm on a team that has agreed to lock down exact package versions
     - semantic versioning: https://docs.npmjs.com/about-semantic-versioning
