@@ -1,3 +1,5 @@
+[[Introduce React Incrementally]]
+
 [[React NonSPA Strategies]]
 
-[[Introduce React Incrementally]]
+[[Setup Local Development]]

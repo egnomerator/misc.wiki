@@ -54,6 +54,7 @@
     * [[React]]
       * [[Introduce React Incrementally]]
       * [[React NonSPA Strategies]]
+      * [[Setup Local Development]]
   * [[MSA]]
     * [[Service Fabric]]
       * [[ETW Providers]]
