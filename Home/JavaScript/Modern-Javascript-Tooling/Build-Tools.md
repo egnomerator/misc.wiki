@@ -178,7 +178,7 @@ Webpack is a highly configurable JavaScript module bundler (just a few configura
         - either provide the file extension in the import statement, or put the file extension here for automatic resolution
         - there is a default supported extensions list ([here](https://webpack.js.org/configuration/resolve/#resolveextensions))
     - note about JSX:
-        - babel processes JSX, not Webpack--Webpack uses the babel loader to process JSX
+        - babel compiles JSX, not Webpack--Webpack uses the babel loader to compile JSX
         - including the .jsx extension in this list simply tells Webpack to look for these files when resolving module references
         - JSX is legal in files with .js extension
 - `"devtool"` key
@@ -204,8 +204,8 @@ Webpack is a highly configurable JavaScript module bundler (just a few configura
     - putting the presets in the `babel.config` file makes this babel configuration available to any tool using babel
         - e.g. need ES6 modules to be transpiled by Babel for BOTH Webpack builds and Jest builds?
             - keep the separate `babel.config` file so this configuration can be used by both
-                - Webpack builds will use that Babel config while preparing a web bundle
-                - Jest builds will use that Babel config while preparing a to run a suite of tests
+                - Webpack builds will use that Babel config while building a web bundle
+                - Jest builds will use that Babel config while building for a suite of tests
 
 **tsc** is another transpilation tool specifically for TypeScript.
 
@@ -233,7 +233,7 @@ Node Version Manager (NVM)
 - and there is a Windows version
     - github source: https://github.com/coreybutler/nvm-windows
 - Microsoft Source: https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows
-    - this source points to the github repo for NVM for windows
+    - this source contains a link to the github repo for NVM for windows
     - this source shows the basic nvm commands to use
     - NVM for windows github repo: https://github.com/coreybutler/nvm-windows#node-version-manager-nvm-for-windows
 - note: if you already have a version of Node.js installed the NVM install process will detect it and ask if it should control that version
@@ -241,7 +241,7 @@ Node Version Manager (NVM)
     - this tool makes installing and uninstalling multiple versions of Node.js super easy
     - **this tool makes it easy to switch between different installed versions of Node.js**
         - **this was REALLY helpful while i was exploring this issue:**
-        - Node.JS version-specific issue (versions after latest LTS--after 14.18.1) when running webpack:
+        - Node.JS version-specific issue (versions AFTER latest LTS--after 14.18.1) when running webpack:
             - NOTE: when using the LTS version of Node.js, this was NOT an issue--only in later versions
             - "Error : error : 0308010C:digital envelope routines::unsupported at new Hash (node:internal/crypto/hash:67:19)"
             - https://github.com/webpack/webpack/issues/14532
