@@ -73,35 +73,35 @@ NPM config files for an Application
     - select these dependencies based on development needs such as:
         - build tools (e.g. Webpack, Babel, etc.)
         - testing frameworks (e.g. Jest)
-    - regex search for detecting non-exact semantic version references in package-lock
-        - this is a helpful PR step--if i'm on a team that has agreed to lock down exact package versions
-        - semantic versioning: https://docs.npmjs.com/about-semantic-versioning
-        - convenient semantic versioning calculator: https://semver.npmjs.com/
-        - use the Visual Studio find feature with regex to search for this exact text value:
-            - `"version": ((".{1}")|("(\^|~).*")|(".*(x|\*).*")|("[0-9]\.[0-9]")),?`
-            - NOTE: this regex works as of the current LTS version of Node.js and its version of NPM
-                - later versions of Node.js and NPM at some point (not sure which version) begin using a different format for the package-lock file
-        - searching for that value in a git diff file should show zero results
-            - if it does show matches, the matches are places where a NON-exact version of a package is set
-        - that pattern will match all the following examples EXCEPT the first 2
-            - the first 2 are good--they are examples of exact versions--the rest are non-exact
-            ```
-            "version": "7.14.5",
-            "version": "1.0.0",
-            "version": "^7.14.5",
-            "version": "~7.14.5",
-            "version": "1.x.0",
-            "version": "1.*.0",
-            "version": "1.2.x",
-            "version": "1.2.*",
-            "version": "1.x",
-            "version": "1.0",
-            "version": "1.2",
-            "version": "1",
-            "version": "5",
-            "version": "*",
-            "version": "x",
-            ```
+- regex search for detecting non-exact semantic version references in package-lock
+    - this is a helpful PR step--if i'm on a team that has agreed to lock down exact package versions
+    - semantic versioning: https://docs.npmjs.com/about-semantic-versioning
+    - convenient semantic versioning calculator: https://semver.npmjs.com/
+    - use the Visual Studio find feature with regex to search for this exact text value:
+        - `"version": ((".{1}")|("(\^|~).*")|(".*(x|\*).*")|("[0-9]\.[0-9]")),?`
+        - NOTE: this regex works as of the current LTS version of Node.js and its version of NPM
+            - later versions of Node.js and NPM at some point (not sure which version) begin using a different format for the package-lock file
+    - searching for that value in a git diff file should show zero results
+        - if it does show matches, the matches are places where a NON-exact version of a package is set
+    - that pattern will match all the following examples EXCEPT the first 2
+        - the first 2 are good--they are examples of exact versions--the rest are non-exact
+        ```
+        "version": "7.14.5",
+        "version": "1.0.0",
+        "version": "^7.14.5",
+        "version": "~7.14.5",
+        "version": "1.x.0",
+        "version": "1.*.0",
+        "version": "1.2.x",
+        "version": "1.2.*",
+        "version": "1.x",
+        "version": "1.0",
+        "version": "1.2",
+        "version": "1",
+        "version": "5",
+        "version": "*",
+        "version": "x",
+        ```
 
 `package-lock.json`
 
