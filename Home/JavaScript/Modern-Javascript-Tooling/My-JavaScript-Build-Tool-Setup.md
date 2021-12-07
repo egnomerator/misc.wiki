@@ -34,6 +34,11 @@ Separate file
 
 https://docs.npmjs.com/cli/v6/configuring-npm/package-json
 
+not publishing
+
+- the package.json file can have A LOT of properties focused on a package intended for publishing
+- i'm not trying to publish an NPM package
+- i'm just trying to use it to define my app's build process and dependencies
 
 ```js
 {
