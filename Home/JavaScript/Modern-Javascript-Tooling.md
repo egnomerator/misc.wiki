@@ -4,4 +4,4 @@
 
 [[My JavaScript Build Tool Setup]]
 
-[[Interesting Webpack Build Error]]
+[[Webpack-Digital-Envelop-Build-Error]]

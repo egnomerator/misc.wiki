@@ -1,3 +1,4 @@
+# Interesting Webpack Build Error - Digital Envelop
 
 I saw an interesting error during a Webpack build while running on Node.js v17.0.1
     - i THINK this might have started on v17+ (didn't see it on earlier versions)
