@@ -132,14 +132,11 @@ lock files are big - example: https://github.com/egnomerator/LibReactComponentsS
     // i'm using babel for transpilation, so warn me about this issues
     // https://www.typescriptlang.org/tsconfig#isolatedModules
     "isolatedModules": true,
-    // just now looking back at this "jsx"--i don't think i need this
-    // because "jsx" tells tsc how to treat JSX syntax when emitting--i'm using noEmit
+    // this property is required to use JSX in TypeScript files
     "jsx": "react",
     // i want flexibility--so don't check and throw errors for this
     // - maybe set to true in the future, if i get more comfortable with TypeScript
     "noImplicitAny": false,
-    // false is the default, so i could remove this "removeComments" property
-    "removeComments": false,
     // ES2015 (a.k.a. ES6) is the module syntax i'm using
     "module": "ES2015",
     // https://www.typescriptlang.org/docs/handbook/module-resolution.html
