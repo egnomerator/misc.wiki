@@ -8,6 +8,15 @@ Check this other document for a high-level explanation of the purpose of these t
 
 - https://github.com/egnomerator/misc/wiki/Build-Tools
 
+**note on JavaScript build output:**
+
+- the result of my JavaScript build process is a couple of output files in a dist folder
+    - i set these output files to **always be copied** to the MSBuild output directory
+    - these output files should be deployed
+- all the below config files work together to produce the output files
+    - i set all the config files to **never be copied** to the MSBuild output directory
+    - these config files should not be deployed
+
 ## babel.config.js
 
 ```js
