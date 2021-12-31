@@ -22,21 +22,39 @@
 
 (VS2019 and VS2022 and probably older versions, but i've only bothered to do it with VS2019 and VS2022)
 
-1. Visual Studio configuration (same for VS2019+)
-    - this VS config changes step is a recommendation
-        - and along with this, I recommend putting time into your build process to make it do exactly what you need
-    - navigate to: Tools/Options/Projects and Solutions/Web Package Management/Package Restore
-    - set BOTH "Restore On Project Open" and "Restore On Save" to False
+1. Disable Visual Studio built-in NPM restore behavior
+    - how
+        - navigate to: Tools/Options/Projects and Solutions/Web Package Management/Package Restore
+        - set BOTH "Restore On Project Open" and "Restore On Save" to False
     - why
-        - prevent the automatic way that VS restores NPM packages
-        - limit restoring NPM packages to the specific way the project is configured to
-1. Turn off ReSharper for JavaScript and TypeScript (I recommend)
-    - I turn off ReSharper specifically and only for JavaScript and TypeScript files
-    - thankfully, there is really great built-in support already
+        - NPM package management is a mine field
+        - i want to lock package management behavior down to they way i configure for my project
+        - this step is a way of preventing unforeseen problems by preventing automatic/generic behavior
+1. Edit priority of external tools
+    - how
+        - navigate to Tools/Options/Projects and Solutions/Web Package Management/External Web Tools
+        - set `$(PATH)` to 2nd place under `.\node_modules\.bin`
+            - the default priority order is
+                1. `.\node_modules\.bin`
+                    - this node_modules folder is where NPM packages are stored for the current project
+                    - the .bin folder: https://docs.npmjs.com/cli/v8/configuring-npm/folders#executables
+                1. `$(VSInstalledExternalTools)`
+                    - this is where Visual Studio installs the packaged versions of external web tools like Node.js and NPM
+                    - (earlier versions of Visual Studio may have a different value--for example VS2015 in the source link)
+                1. `$(PATH)`
+                1. one last path for git
     - why
-        - ReSharper only supports up to v3.0 of TypeScript (source: https://www.jetbrains.com/help/resharper/ReSharper_by_Language__TypeScript.html)
-        - it was giving distracting, incorrect warnings
-    - I tried numerous different configuration tweaks with no luck and then found the above source about ReSharper's limited support
+        - source: https://devblogs.microsoft.com/dotnet/customize-external-web-tools-in-visual-studio-2015/
+        - ensure Visual Studio uses the version of Node.js/NPM that you installed instead of the version packaged with Visual Studio
+1. ReSharper: if you have it, turn off for JavaScript and TypeScript (I recommend)
+    - how
+        - navigate to Extensions/Resharper/Options/Environment/Products & Features
+        - uncheck "JavaScript and TypeScript"
+    - why
+        - ReSharper only supports up to v3.0 of TypeScript
+            - (source: https://www.jetbrains.com/help/resharper/ReSharper_by_Language__TypeScript.html)
+        - as a result, it was giving incorrect warning messages which was confusing and distracting
+        - thankfully, there is great support for these languages built-into Visual Studio already
 
 **VS Code**
 
