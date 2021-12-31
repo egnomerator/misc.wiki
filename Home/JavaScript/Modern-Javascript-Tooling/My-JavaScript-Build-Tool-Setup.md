@@ -60,6 +60,8 @@ not publishing
     "devw": "npm run tscwatch -- --onSuccess \"webpack --mode=development\"",
     // test in watch mode (calls the tscwatch script)
     "testw": "npm run tscwatch -- --onSuccess jest",
+    // run get a unit test coverage report based on "jest" config section below
+    "testc": "npm run typescheck && jest --coverage",
     // perform TypeScript type-checking in watch mode
     "tscwatch": "tsc-watch -p ./tsconfig.bld.json",
     // perform TypeScript type-checking
@@ -76,6 +78,12 @@ not publishing
   "browserslist": [
     "defaults"
   ],
+  "jest": {
+    // determine what files under these paths are covered by unit tests
+    "collectCoverageFrom": [ "wwwroot/app/src/**/*", "!**/__snapshots__/**" ],
+    // save coverage reports here
+    "coverageDirectory": "<rootDir>/node_modules/_jest-coverage-reports"
+  },
   // keep prod dependencies to an absolute minimum
   // - i like to install an exact version and use the --save-exact flag
   "dependencies": {
@@ -142,8 +150,8 @@ lock files are big - example: https://github.com/egnomerator/LibReactComponentsS
     // https://www.typescriptlang.org/docs/handbook/module-resolution.html
     "moduleResolution": "Node"
   },
-  // WITHIN THE INCLUDE, do not process any files under "wwwroot/app/dist"
-  "exclude": [ "wwwroot/app/dist/**/*" ]
+  // WITHIN THE INCLUDE, do not process any files under these paths
+  "exclude": [ "wwwroot/app/dist/**/*", "bin/**/*" ]
 }
 ```
 
@@ -155,15 +163,17 @@ telling TypeScript intellisense to ignore the build output
     - source https://www.typescriptlang.org/tsconfig#include
     - i want intellisense to know about everything ... **almost**
 - `"exclude"`
-    - i'm excluding the dist folder because i don't want to see intellisense messages/warnings about contents in my dist folder which will trigger linting warnings
+    - i'm excluding the dist folder, because i don't want to see intellisense messages/warnings about contents in my dist folder which might trigger linting warnings
+    - same exclusion reason for the bin folder
 
 moduleResolution
 
 - i wanted the "Node" resolution so that i could use this convention:
     - MyReactComponent/index.jsx
     - my folder is my component name, my index file is the component
-- this let me
-    - import by referencing the path "./MyReactComponent" thanks to Node resolution
+    - and i can import the component in another module with `import { MyReactComponent } from "./MyReactComponent"`
+    - Node module resolution will look for the index file under that folder
+- this lets me
     - organize my folder structure to have files pertaining to my component in the same folder
         - e.g.
             - `/MyReactComponent`
@@ -195,14 +205,13 @@ moduleResolution
 - there are almost no changes from my intellisense-focused tsconfig file
 - that's because i want my intellisense to be accurate
 
-The main goal i had was intellisense across ALL my JavaScript files, and build ONLY my modern JavaScript
+The main goal i had was intellisense across ALL my JavaScript files, and build ONLY my JavaScript modules (ES6 modules)
 
-- I want my build process to build only the contents of my modern JS files
+- I want my build process to build only the contents of my JavaScript modules
     - these files are using ES6 module syntax, JSX, TypeScript, later JavaScript version language features
-    - these files need to be transpiled
-- I do NOT want my build process to build my other JavaScript files
-    - examples: wwwroot/js, wwwroot/js
-
+    - these files need to be transpiled to what JavaScript that a browser understands
+- I do NOT want my build process to build my non-module JavaScript files
+- note: my config only does type-checking, but i still prefer that only errors in my JavaScript modules break my Webpack build
 
 ## tsconfig.dts.json
 
