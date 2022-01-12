@@ -22,6 +22,7 @@
 
 (VS2019 and VS2022 and probably older versions, but i've only bothered to do it with VS2019 and VS2022)
 
+1. Ensure the Visual Studio Node.js Development Workload is installed
 1. Disable Visual Studio built-in NPM restore behavior
     - how
         - navigate to: Tools/Options/Projects and Solutions/Web Package Management/Package Restore
