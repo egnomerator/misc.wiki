@@ -18,6 +18,10 @@
 1. Install Node.js and NPM (I recommend all members of a team use the same versions)
     - either use NPM to install or go to Node.js online--super easy to find
 
+**Browser Extension for React Developer Tools (nice-to-have)**
+
+- React Docs on this tool: https://reactjs.org/blog/2015/09/02/new-react-developer-tools.html
+
 **Visual Studio**
 
 (VS2019 and VS2022 and probably older versions, but i've only bothered to do it with VS2019 and VS2022)
